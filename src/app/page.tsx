@@ -49,7 +49,7 @@ export default function Home() {
           <p>Built a computer-vision app that detects signs of eye strain from a live webcam, with blink detection and break reminders.</p>
           <p><a href="https://devpost.com/software/eyedentify-3leky5">View the Devpost project</a></p>
         </ExpandableEntry>
-        <ExpandableEntry logo="/logos/riot-games.svg" title="Player Signals" award="2nd place" subtitle="Riot Games challenge">
+        <ExpandableEntry logo="/logos/riot-games.svg" title="Player Signals" award="2nd place" subtitle="Riot Games hackathon">
           <p>Built a game simulator for a team AI pipeline that turns player feedback into tested balance patches. Simulates up to 10,000 seeded battles per patch.</p>
         </ExpandableEntry>
         <ExpandableEntry logo="/logos/boxart.webp" title="BoxArt" subtitle="Game review app">
