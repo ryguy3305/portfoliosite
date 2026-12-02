@@ -44,21 +44,21 @@ export default function Home() {
 
       <section aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
+        <ExpandableEntry logo="/logos/boxart.webp" title="BoxArt" subtitle="Game review app" date="November 2026–present">
+          <p>Built a Letterboxd-style game review app with a 27-endpoint REST API. Cached 1,100+ games in Postgres, cutting lookups from 200–500 ms to under 10 ms.</p>
+        </ExpandableEntry>
+        <ExpandableEntry logo="/logos/riot-games.svg" title="Player Signals" award="2nd place" subtitle="Riot Games hackathon" date="November 2026">
+          <p>Built a game simulator for a team AI pipeline that turns player feedback into tested balance patches. Simulates up to 10,000 seeded battles per patch.</p>
+        </ExpandableEntry>
+        <ExpandableEntry logo="/logos/brandline.webp" title="BrandLine" subtitle="Brand guideline auditing tool" date="March 2026">
+          <p>Built an app that uses Gemini to turn guideline PDFs into rules, then checks color, typography, and copy against them.</p>
+        </ExpandableEntry>
         <ExpandableEntry logo="/logos/nationwide.svg" title="SIAM2I Quantathon" award="1st place" subtitle="Nationwide" date="March 2025">
           <p><a href="https://www.youtube.com/watch?v=4dQUfS9YN8w">Watch our Quantathon presentation</a></p>
         </ExpandableEntry>
         <ExpandableEntry logo="/logos/purdue.svg" title="EyeDentify" date="February 2025" award="1st place" subtitle="Boilermake XII, Roboflow track">
           <p>Built a computer-vision app that detects signs of eye strain from a live webcam, with blink detection and break reminders.</p>
           <p><a href="https://devpost.com/software/eyedentify-3leky5">View the Devpost project</a></p>
-        </ExpandableEntry>
-        <ExpandableEntry logo="/logos/riot-games.svg" title="Player Signals" award="2nd place" subtitle="Riot Games hackathon" date="November 2026">
-          <p>Built a game simulator for a team AI pipeline that turns player feedback into tested balance patches. Simulates up to 10,000 seeded battles per patch.</p>
-        </ExpandableEntry>
-        <ExpandableEntry logo="/logos/boxart.webp" title="BoxArt" subtitle="Game review app" date="November 2026–present">
-          <p>Built a Letterboxd-style game review app with a 27-endpoint REST API. Cached 1,100+ games in Postgres, cutting lookups from 200–500 ms to under 10 ms.</p>
-        </ExpandableEntry>
-        <ExpandableEntry logo="/logos/brandline.webp" title="BrandLine" subtitle="Brand guideline auditing tool" date="March 2026">
-          <p>Built an app that uses Gemini to turn guideline PDFs into rules, then checks color, typography, and copy against them.</p>
         </ExpandableEntry>
       </section>
     </main>
