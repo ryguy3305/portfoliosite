@@ -1,124 +1,61 @@
-import EmojiWorld from "@/components/EmojiWorld";
-
-const previously = [
-  { text: "SWE Intern at Wells Fargo, Summer 2026", bold: true },
-  { text: "Computer Engineering Intern at Vertiv, Columbus, Summer 2025", bold: true },
-  { text: "Led MakeOHI/O 2026", desc: "Ohio State's largest hardware-focused hackathon, 250+ attendees", link: "https://hack.osu.edu/make/2026" },
-  { text: "1st Place Nationwide SIAM2I Quantathon, March 2025", desc: "Check out our presentation", link: "https://www.youtube.com/watch?v=4dQUfS9YN8w" },
-  { text: "1st Place Boilermake XII Roboflow Track, Feb. 2025", desc: "View our Devpost submission", link: "https://devpost.com/software/eyedentify-3leky5" },
-];
-
-const current = [
-  { text: "TA for Software Startups" },
-  { text: "Leading HackOHI/O 2026" },
-];
-
-function Section({
-  title,
-  items,
-}: {
-  title: string;
-  items: { text: string; bold?: boolean; desc?: string; link?: string }[];
-}) {
-  return (
-    <section>
-      <h2 className="text-xl font-semibold tracking-tight text-neutral-900 mb-4">{title}</h2>
-      <ul className="space-y-3">
-        {items.map((item) => (
-          <li key={item.text}>
-            <div className={`flex items-center gap-2 text-neutral-900 ${item.bold ? "font-medium" : ""}`}>
-              <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0 bg-blue-500" />
-              {item.text}
-            </div>
-            {item.desc && (
-              <p className="text-sm text-neutral-400 mt-0.5">
-                {item.link ? (
-                  <a href={item.link} target="_blank" rel="noopener noreferrer" className="hover:text-neutral-600 underline transition-colors">
-                    {item.desc}
-                  </a>
-                ) : item.desc}
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+import Link from "next/link";
+import ExpandableEntry from "@/components/ExpandableEntry";
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex justify-center px-6">
-      <div className="max-w-3xl w-full space-y-10 py-16">
-        <header className="relative space-y-3">
-          <EmojiWorld />
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Ryan Jackman</h1>
-          <div className="text-neutral-600 space-y-0.5">
-            <p>CSE @ Ohio State &middot; Class of 2027</p>
-            <p>President of OHI/O</p>
-            <p>Vice President of CSE Peer Mentors</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="mailto:ryguy3305@gmail.com"
-              aria-label="Email"
-              className="text-neutral-500 hover:text-neutral-900 transition-colors"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-10 5L2 7" />
-              </svg>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/rcjackman/"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-500 hover:text-neutral-900 transition-colors"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </a>
-            <a
-              href="https://github.com/ryguy3305"
-              aria-label="GitHub"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-500 hover:text-neutral-900 transition-colors"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-            </a>
-            <a
-              href="/ryan-jackman-resume.pdf"
-              aria-label="Resume"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-500 hover:text-neutral-900 transition-colors"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                <path d="M16 13H8" />
-                <path d="M16 17H8" />
-                <path d="M10 9H8" />
-              </svg>
-            </a>
-          </div>
-        </header>
+    <main className="portfolio">
+      <header className="intro">
+        <h1>Ryan Jackman</h1>
+        <p>I’m studying computer science & engineering at Ohio State (3.86 GPA), graduating in 2027. I’ve worked as a software engineering intern at Wells Fargo and Vertiv.</p>
+        <p>I’m also president of <a href="https://hack.osu.edu/">OHI/O</a> and a TA for Software Startups.</p>
+        <p>In my free time, I like going to <Link href="/concerts">concerts</Link>.</p>
+        <nav aria-label="Contact and profiles">
+          <a href="mailto:ryguy3305@gmail.com">Email</a>
+          <a href="https://github.com/ryguy3305">GitHub</a>
+          <a href="https://www.linkedin.com/in/rcjackman/">LinkedIn</a>
+          <a href="/ryan-jackman-resume.pdf">Résumé</a>
+        </nav>
+      </header>
 
-        <hr className="border-neutral-200" />
+      <section aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ExpandableEntry logo="/logos/wells-fargo.svg" title="Wells Fargo" subtitle="Software Engineer Intern" date="Summer 2026">
+          <ul><li>Retired a deprecated integration across Azure-hosted CRM workflows used by 1,500+ people.</li><li>Traced integrations across 21 upstream applications and documented fixes for production release and audit.</li><li>Evaluated Copilot and AI agents, cutting implementation time by about 50% with tests and code review.</li></ul>
+        </ExpandableEntry>
+        <ExpandableEntry logo="/logos/vertiv.svg" title="Vertiv" subtitle="Software Engineering Intern · Columbus" date="Summer 2025">
+          <ul><li>Built and owned a full-stack developer platform adopted by 15+ engineers.</li><li>Cut environment setup time by 40–60% and replaced a six-step deployment process with a one-click workflow.</li></ul>
+        </ExpandableEntry>
+        <ExpandableEntry logo="/logos/ohio-state.svg" title="Ohio State University" subtitle="Teaching Assistant · CSE 5251: Software Startups" date="Aug. 2026–present">
+          <ul><li>Lead sessions for 20–30 students and mentor teams building AI products from idea to MVP.</li><li>Advise teams on scope, architecture, and AI/ML integration.</li><li>Coordinated 14+ guest speakers, including the founder of a $1B+ startup.</li></ul>
+        </ExpandableEntry>
+      </section>
 
-        <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-          <Section title="Currently" items={current} />
-          <Section title="Previously" items={previously} />
-        </div>
-      </div>
+      <section aria-labelledby="leadership-title">
+        <h2 id="leadership-title">Leadership</h2>
+        <ExpandableEntry logo="/logos/hack-ohio.svg" title="OHI/O" subtitle="President" date="2024–present">
+          <ul><li>Lead a 20+ member executive board running a year-round hackathon program for 800+ participants.</li><li>Led HackOHI/O 2026: 1,085 registrants from 57 schools, 16 sponsors, and a $100K+ budget.</li><li>Led <a href="https://hack.osu.edu/make/2026">MakeOHI/O 2026</a>: 475 registrants, 54 projects, and 22 mentors.</li><li>Created OHI/O’s first game jam.</li></ul>
+        </ExpandableEntry>
+        <ExpandableEntry logo="/logos/ohio-state.svg" title="CSE Peer Mentors" subtitle="Vice President · Ohio State College of Engineering" date="Previous">
+          <p>Helped lead the peer mentoring program for computer science and engineering students.</p>
+        </ExpandableEntry>
+      </section>
+
+      <section aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <ExpandableEntry title="Player Signals" subtitle="2nd place · Riot Games challenge">
+          <p>Built a game simulator for a team AI pipeline that turns player feedback into tested balance patches. Simulates up to 10,000 seeded battles per patch.</p>
+        </ExpandableEntry>
+        <ExpandableEntry title="BoxArt" subtitle="Game review app">
+          <p>Built a Letterboxd-style game review app with a 27-endpoint REST API. Cached 1,100+ games in Postgres, cutting lookups from 200–500 ms to under 10 ms.</p>
+        </ExpandableEntry>
+        <ExpandableEntry title="BrandLine" subtitle="Brand guideline auditing tool">
+          <p>Built an app that uses Gemini to turn guideline PDFs into rules, then checks color, typography, and copy against them.</p>
+        </ExpandableEntry>
+        <ExpandableEntry logo="/logos/purdue.svg" title="EyeDentify" subtitle="Challenge winner · Boilermake XII">
+          <p>Built a computer-vision app that detects signs of eye strain from a live webcam, with blink detection and break reminders.</p>
+          <p><a href="https://devpost.com/software/eyedentify-3leky5">View the Devpost project</a></p>
+        </ExpandableEntry>
+      </section>
     </main>
   );
 }

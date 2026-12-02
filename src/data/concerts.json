@@ -1,0 +1,306 @@
+[
+  {
+    "id": "show-1",
+    "artist": "Bastille",
+    "date": "2022-06-17",
+    "tentative": false,
+    "candidateDates": [
+      "2022-06-17"
+    ],
+    "venue": "KEMBA Live!",
+    "city": "Columbus, OH",
+    "latitude": 39.969811,
+    "longitude": -83.010142,
+    "artists": [],
+    "photo": null,
+    "source": "https://www.stagerightsecrets.com/bastille-announce-summer-2022-us-tour/"
+  },
+  {
+    "id": "show-2",
+    "artist": "The Kid LAROI",
+    "date": "2022-08-19",
+    "tentative": false,
+    "candidateDates": [
+      "2022-08-19"
+    ],
+    "venue": "KEMBA Live!",
+    "city": "Columbus, OH",
+    "latitude": 39.969811,
+    "longitude": -83.010142,
+    "artists": [],
+    "photo": null,
+    "source": "https://www.setlist.fm/setlist/the-kid-laroi/2022/kemba-live-columbus-oh-53b3c3b5.html"
+  },
+  {
+    "id": "show-3",
+    "artist": "The Kid LAROI",
+    "date": "2023-03-28",
+    "tentative": false,
+    "candidateDates": [
+      "2023-03-28"
+    ],
+    "venue": "Schottenstein Center",
+    "city": "Columbus, OH",
+    "latitude": 40.007511,
+    "longitude": -83.025102,
+    "artists": [],
+    "photo": null,
+    "source": "https://www.schottensteincenter.com/events/detail/the-kid-laroi"
+  },
+  {
+    "id": "show-4",
+    "artist": "Steve Lacy",
+    "date": "2023-06-25",
+    "tentative": false,
+    "candidateDates": [
+      "2023-06-25"
+    ],
+    "venue": "KEMBA Live!",
+    "city": "Columbus, OH",
+    "latitude": 39.969811,
+    "longitude": -83.010142,
+    "artists": [],
+    "photo": null,
+    "source": "https://www.concertarchives.org/concerts/steve-lacy-james-blake-toro-y-moi-foushee--4725057"
+  },
+  {
+    "id": "show-5",
+    "artist": "Travis Scott",
+    "date": "2024-01-24",
+    "tentative": true,
+    "candidateDates": [
+      "2019-02-24",
+      "2024-01-24"
+    ],
+    "venue": "Schottenstein Center",
+    "city": "Columbus, OH",
+    "latitude": 40.007511,
+    "longitude": -83.025102,
+    "artists": [],
+    "photo": null,
+    "source": "https://www.schottensteincenter.com/events/detail/travis-scott"
+  },
+  {
+    "id": "show-6",
+    "artist": "Games We Play",
+    "date": "2025-06-07",
+    "tentative": true,
+    "candidateDates": [
+      "2024-04-28",
+      "2025-06-07"
+    ],
+    "venue": "A&R Music Bar",
+    "city": "Columbus, OH",
+    "latitude": 39.969617526375,
+    "longitude": -83.009678567631,
+    "artists": [],
+    "photo": null,
+    "source": "https://www.broadwayworld.com/bwwmusic/article/Games-We-Play-Unveils-Debut-Album-Lifes-Going-Great-20240301"
+  },
+  {
+    "id": "show-7",
+    "artist": "Lollapalooza 2025",
+    "date": "2025-08-02",
+    "tentative": false,
+    "candidateDates": [
+      "2025-08-02"
+    ],
+    "venue": "Grant Park",
+    "city": "Chicago, IL",
+    "latitude": 41.87583333,
+    "longitude": -87.61888889,
+    "artists": [
+      "KickFlip",
+      "bôa",
+      "Young Miko",
+      "Clairo",
+      "TWICE"
+    ],
+    "photo": null,
+    "source": "https://www.setlist.fm/festival/2025/lollapalooza-2025-1bd5e578.html"
+  },
+  {
+    "id": "show-8",
+    "artist": "d4vd",
+    "date": "2025-09-03",
+    "tentative": false,
+    "candidateDates": [
+      "2025-09-03"
+    ],
+    "venue": "Newport Music Hall",
+    "city": "Columbus, OH",
+    "latitude": 39.99746,
+    "longitude": -83.00741,
+    "artists": [],
+    "photo": null,
+    "source": "https://promowestlive.com/columbus/newport-music-hall/2025/09/d4vd-withered-2025-world-tour"
+  },
+  {
+    "id": "show-9",
+    "artist": "The Living Tombstone",
+    "date": "2025-09-30",
+    "tentative": false,
+    "candidateDates": [
+      "2025-09-30"
+    ],
+    "venue": "Newport Music Hall",
+    "city": "Columbus, OH",
+    "latitude": 39.99746,
+    "longitude": -83.00741,
+    "artists": [],
+    "photo": null,
+    "source": "https://promowestlive.com/columbus/newport-music-hall/2025/09/the-living-tombstone-tlt-world-tour-2025"
+  },
+  {
+    "id": "show-10",
+    "artist": "TWICE",
+    "date": "2026-04-06",
+    "tentative": true,
+    "candidateDates": [
+      "2023-06-28",
+      "2023-06-29",
+      "2026-04-06",
+      "2026-04-07"
+    ],
+    "venue": "United Center",
+    "city": "Chicago, IL",
+    "latitude": 41.88055556,
+    "longitude": -87.67416667,
+    "artists": [],
+    "photo": null,
+    "source": "https://www.unitedcenter.com/events/2023/06/28/twice-ready-to-be-tour/"
+  },
+  {
+    "id": "show-11",
+    "artist": "The Kid LAROI",
+    "date": "2024-06-28",
+    "tentative": true,
+    "candidateDates": [
+      "2024-06-28",
+      "2026-05-24"
+    ],
+    "venue": "The Andrew J Brady Music Center",
+    "city": "Cincinnati, OH",
+    "latitude": 39.096561,
+    "longitude": -84.513476,
+    "artists": [],
+    "photo": null,
+    "source": "https://bradymusiccenter.com/events/2024/06/the-kid-laroi-first-time-tour-2024"
+  },
+  {
+    "id": "show-12",
+    "artist": "Joji",
+    "date": "2026-06-29",
+    "tentative": false,
+    "candidateDates": [
+      "2026-06-29"
+    ],
+    "venue": "Spectrum Center",
+    "city": "Charlotte, NC",
+    "latitude": 35.225,
+    "longitude": -80.83916667,
+    "artists": [],
+    "photo": null,
+    "source": "https://www.spectrumcentercharlotte.com/events/detail/joji-1"
+  },
+  {
+    "id": "show-13",
+    "artist": "glaive & Tiffany Day",
+    "date": "2026-10-04",
+    "tentative": false,
+    "candidateDates": [
+      "2026-10-04"
+    ],
+    "venue": "The Bluestone",
+    "city": "Columbus, OH",
+    "latitude": 39.963969814497,
+    "longitude": -82.984843053958,
+    "artists": [],
+    "photo": null,
+    "source": "https://promowestlive.com/columbus/the-bluestone/2026/10/glaive-god-save-the-three-tour"
+  },
+  {
+    "id": "show-14",
+    "artist": "LE SSERAFIM",
+    "date": "2026-10-02",
+    "tentative": true,
+    "candidateDates": [
+      "2025-09-05",
+      "2026-10-02"
+    ],
+    "venue": "United Center",
+    "city": "Chicago, IL",
+    "latitude": 41.88055556,
+    "longitude": -87.67416667,
+    "artists": [],
+    "photo": null,
+    "source": "https://weverse.io/lesserafim/notice/29815"
+  },
+  {
+    "id": "show-15",
+    "artist": "Frost Children",
+    "date": "2026-11-13",
+    "tentative": false,
+    "candidateDates": [
+      "2026-11-13"
+    ],
+    "venue": "The Roxy at Mahall’s",
+    "city": "Lakewood, OH",
+    "latitude": 41.477048886739,
+    "longitude": -81.781043986689,
+    "artists": [],
+    "photo": null,
+    "source": "https://www.setlist.fm/setlist/frost-children/2026/the-roxy-at-mahalls-lakewood-oh-537c6b09.html"
+  },
+  {
+    "id": "show-16",
+    "artist": "Zedd in the Park",
+    "date": "2026-08-15",
+    "tentative": false,
+    "candidateDates": [
+      "2026-08-15"
+    ],
+    "venue": "Randall’s Island Park",
+    "city": "New York, NY",
+    "latitude": 40.795,
+    "longitude": -73.922,
+    "artists": [
+      "Porter Robinson",
+      "Zedd"
+    ],
+    "photo": null,
+    "source": "https://www.jambase.com/festival/zedd-in-the-park-2026"
+  },
+  {
+    "id": "show-17",
+    "artist": "Ninajirachi",
+    "date": "2026-09-22",
+    "tentative": false,
+    "candidateDates": [
+      "2026-09-22"
+    ],
+    "venue": "KEMBA Live!",
+    "city": "Columbus, OH",
+    "latitude": 39.969811,
+    "longitude": -83.010142,
+    "artists": [],
+    "photo": "/concerts/ninajirachi.jpg",
+    "source": "https://promowestlive.com/columbus/kemba-live/2026/09/ninajirachis-i-love-my-computer-and-it-loves-me-tour"
+  },
+  {
+    "id": "show-18",
+    "artist": "Baby Keem",
+    "date": "2026-05-23",
+    "tentative": false,
+    "candidateDates": [
+      "2026-05-23"
+    ],
+    "venue": "The Andrew J Brady Music Center",
+    "city": "Cincinnati, OH",
+    "latitude": 39.096561,
+    "longitude": -84.513476,
+    "artists": [],
+    "photo": null,
+    "source": "https://bradymusiccenter.com/events/2026/05/baby-keem-the-caino-tour"
+  }
+]

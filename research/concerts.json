@@ -1,0 +1,347 @@
+{
+  "researchedOn": "2026-12-01",
+  "notes": [
+    "Research only; not imported into the website.",
+    "Public event matches do not independently verify personal attendance.",
+    "Dates use venue local calendar dates.",
+    "Null photo fields await user photographs."
+  ],
+  "venues": {
+    "kemba": {
+      "name": "KEMBA Live!",
+      "city": "Columbus, OH",
+      "streetAddress": "405 Neil Avenue",
+      "latitude": 39.969811,
+      "longitude": -83.010142,
+      "coordinateSource": "https://en.wikipedia.org/wiki/KEMBA_Live!",
+      "coordinateNote": "Venue/park reference point; not exact entrance"
+    },
+    "schott": {
+      "name": "Schottenstein Center",
+      "city": "Columbus, OH",
+      "streetAddress": "555 Borror Drive",
+      "latitude": 40.007511,
+      "longitude": -83.025102,
+      "coordinateSource": "https://en.wikipedia.org/wiki/Value_City_Arena",
+      "coordinateNote": "Venue/park reference point; not exact entrance"
+    },
+    "brady": {
+      "name": "The Andrew J Brady Music Center",
+      "city": "Cincinnati, OH",
+      "streetAddress": "25 Race Street",
+      "latitude": 39.096561,
+      "longitude": -84.513476,
+      "coordinateSource": "https://en.wikipedia.org/wiki/Andrew_J._Brady_Music_Center",
+      "coordinateNote": "Venue/park reference point; not exact entrance"
+    },
+    "grant": {
+      "name": "Grant Park",
+      "city": "Chicago, IL",
+      "streetAddress": null,
+      "latitude": 41.87583333,
+      "longitude": -87.61888889,
+      "coordinateSource": "https://en.wikipedia.org/wiki/Grant_Park_(Chicago)",
+      "coordinateNote": "Venue/park reference point; not exact entrance"
+    },
+    "newport": {
+      "name": "Newport Music Hall",
+      "city": "Columbus, OH",
+      "streetAddress": "1722 North High Street",
+      "latitude": 39.99746,
+      "longitude": -83.00741,
+      "coordinateSource": "https://en.wikipedia.org/wiki/Newport_Music_Hall",
+      "coordinateNote": "Venue/park reference point; not exact entrance"
+    },
+    "ar": {
+      "name": "A&R Music Bar",
+      "city": "Columbus, OH",
+      "streetAddress": "391 Neil Avenue",
+      "latitude": 39.969617526375,
+      "longitude": -83.009678567631,
+      "coordinateSource": "https://geocoding.geo.census.gov/geocoder/",
+      "coordinateNote": "Approximate street address geocode"
+    },
+    "bluestone": {
+      "name": "The Bluestone",
+      "city": "Columbus, OH",
+      "streetAddress": "583 East Broad Street",
+      "latitude": 39.963969814497,
+      "longitude": -82.984843053958,
+      "coordinateSource": "https://geocoding.geo.census.gov/geocoder/",
+      "coordinateNote": "Approximate street address geocode"
+    },
+    "united": {
+      "name": "United Center",
+      "city": "Chicago, IL",
+      "streetAddress": null,
+      "latitude": 41.88055556,
+      "longitude": -87.67416667,
+      "coordinateSource": "https://en.wikipedia.org/wiki/United_Center",
+      "coordinateNote": "Venue/park reference point; not exact entrance"
+    },
+    "spectrum": {
+      "name": "Spectrum Center",
+      "city": "Charlotte, NC",
+      "streetAddress": null,
+      "latitude": 35.225,
+      "longitude": -80.83916667,
+      "coordinateSource": "https://en.wikipedia.org/wiki/Spectrum_Center",
+      "coordinateNote": "Venue/park reference point; not exact entrance"
+    },
+    "roxy": {
+      "name": "The Roxy at Mahall’s",
+      "city": "Lakewood, OH",
+      "streetAddress": "13200 Madison Avenue",
+      "latitude": 41.477048886739,
+      "longitude": -81.781043986689,
+      "coordinateSource": "https://geocoding.geo.census.gov/geocoder/",
+      "coordinateNote": "Approximate street address geocode"
+    },
+    "wintrust": {
+      "name": "Wintrust Arena",
+      "city": "Chicago, IL",
+      "streetAddress": null,
+      "latitude": null,
+      "longitude": null,
+      "coordinateSource": "https://weverse.io/lesserafim/notice/29815",
+      "coordinateNote": "Venue/park reference point; not exact entrance"
+    }
+  },
+  "events": [
+    {
+      "artist": "Bastille",
+      "venueId": "kemba",
+      "date": "2022-06-17",
+      "candidateDates": [
+        "2022-06-17"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://www.stagerightsecrets.com/bastille-announce-summer-2022-us-tour/"
+      ],
+      "note": "Outdoor show; Give Me the Future tour.",
+      "photo": null
+    },
+    {
+      "artist": "The Kid LAROI",
+      "venueId": "kemba",
+      "date": "2022-08-19",
+      "candidateDates": [
+        "2022-08-19"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://www.setlist.fm/setlist/the-kid-laroi/2022/kemba-live-columbus-oh-53b3c3b5.html"
+      ],
+      "note": "End of the World Tour; ericdoa support.",
+      "photo": null
+    },
+    {
+      "artist": "The Kid LAROI",
+      "venueId": "schott",
+      "date": "2023-03-28",
+      "candidateDates": [
+        "2023-03-28"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://www.schottensteincenter.com/events/detail/the-kid-laroi"
+      ],
+      "note": "Jeremy Zucker support; Bleed for You tour.",
+      "photo": null
+    },
+    {
+      "artist": "Steve Lacy",
+      "venueId": "kemba",
+      "date": "2023-06-25",
+      "candidateDates": [
+        "2023-06-25"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://www.concertarchives.org/concerts/steve-lacy-james-blake-toro-y-moi-foushee--4725057"
+      ],
+      "note": "Re:SET outdoor festival; James Blake, Toro y Moi and Fousheé also billed; attendance at their sets not established.",
+      "photo": null
+    },
+    {
+      "artist": "Travis Scott",
+      "venueId": "schott",
+      "date": null,
+      "candidateDates": [
+        "2019-02-24",
+        "2024-01-24"
+      ],
+      "status": "needs-user-confirmation",
+      "sources": [
+        "https://www.schottensteincenter.com/events/detail/travis-scott",
+        "https://www.concertarchives.org/concerts/travis-scott--5031754"
+      ],
+      "note": "2019 Astroworld vs 2024 Circus Maximus; ask user. Also supported Kendrick Lamar at this venue in 2017, if neither headlining date fits.",
+      "photo": null
+    },
+    {
+      "artist": "Games We Play",
+      "venueId": "ar",
+      "date": null,
+      "candidateDates": [
+        "2024-04-28",
+        "2025-06-07"
+      ],
+      "status": "needs-user-confirmation",
+      "sources": [
+        "https://www.broadwayworld.com/bwwmusic/article/Games-We-Play-Unveils-Debut-Album-Lifes-Going-Great-20240301",
+        "https://promowestlive.com/columbus/a-and-r-music-bar/2025/06/games-we-play-hello-ladies-tour"
+      ],
+      "note": "2024 Life’s Going Great vs 2025 Hello Ladies (with The Paradox).",
+      "photo": null
+    },
+    {
+      "artist": "Lollapalooza 2025",
+      "venueId": "grant",
+      "date": "2025-08-02",
+      "candidateDates": [
+        "2025-08-02"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://www.setlist.fm/festival/2025/lollapalooza-2025-1bd5e578.html",
+        "https://tryhumble.com/festivals/lollapalooza-2025/set-times"
+      ],
+      "note": "All five named artists played Saturday. Full festival was July 31–August 3. Map coordinate is park center, not stage.",
+      "photo": null,
+      "artistsSeen": [
+        "KickFlip",
+        "bôa",
+        "Young Miko",
+        "Clairo",
+        "TWICE"
+      ]
+    },
+    {
+      "artist": "d4vd",
+      "venueId": "newport",
+      "date": "2025-09-03",
+      "candidateDates": [
+        "2025-09-03"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://promowestlive.com/columbus/newport-music-hall/2025/09/d4vd-withered-2025-world-tour"
+      ],
+      "note": "Withered tour; Bryant Barnes support. Newport interpreted as Columbus venue.",
+      "photo": null
+    },
+    {
+      "artist": "The Living Tombstone",
+      "venueId": "newport",
+      "date": "2025-09-30",
+      "candidateDates": [
+        "2025-09-30"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://promowestlive.com/columbus/newport-music-hall/2025/09/the-living-tombstone-tlt-world-tour-2025"
+      ],
+      "note": "Newport interpreted as Columbus venue, not Newport KY.",
+      "photo": null
+    },
+    {
+      "artist": "TWICE",
+      "venueId": "united",
+      "date": null,
+      "candidateDates": [
+        "2023-06-28",
+        "2023-06-29",
+        "2026-04-06",
+        "2026-04-07"
+      ],
+      "status": "needs-user-confirmation",
+      "sources": [
+        "https://www.unitedcenter.com/events/2023/06/28/twice-ready-to-be-tour/",
+        "https://www.unitedcenter.com/events/2026/04/06/twice-this-is-for-world-tour/"
+      ],
+      "note": "Ask year and night, or whether attended multiple nights.",
+      "photo": null
+    },
+    {
+      "artist": "The Kid LAROI",
+      "venueId": "brady",
+      "date": null,
+      "candidateDates": [
+        "2024-06-28",
+        "2026-05-24"
+      ],
+      "status": "needs-user-confirmation",
+      "sources": [
+        "https://bradymusiccenter.com/events/2024/06/the-kid-laroi-first-time-tour-2024",
+        "https://bradymusiccenter.com/events/2026/05/the-kid-laroi-a-perfect-world"
+      ],
+      "note": "2024: glaive and Chase Shakur; 2026: Tommy Richman and WizTheMc.",
+      "photo": null
+    },
+    {
+      "artist": "Joji",
+      "venueId": "spectrum",
+      "date": "2026-06-29",
+      "candidateDates": [
+        "2026-06-29"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://www.spectrumcentercharlotte.com/events/detail/joji-1"
+      ],
+      "note": "Solaris Tour. Summer 2026 explicitly supplied by user.",
+      "photo": null
+    },
+    {
+      "artist": "glaive & Tiffany Day",
+      "venueId": "bluestone",
+      "date": "2026-10-04",
+      "candidateDates": [
+        "2026-10-04"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://promowestlive.com/columbus/the-bluestone/2026/10/glaive-god-save-the-three-tour"
+      ],
+      "note": "God Save the Three Tour. Doors 18:30 local.",
+      "photo": null
+    },
+    {
+      "artist": "LE SSERAFIM",
+      "venueId": null,
+      "date": null,
+      "candidateDates": [
+        "2025-09-05",
+        "2026-10-02"
+      ],
+      "status": "needs-user-confirmation",
+      "sources": [
+        "https://weverse.io/lesserafim/notice/29815",
+        "https://www.unitedcenter.com/events/2026/10/02/le-sserafim-pureflow-tour/"
+      ],
+      "note": "2025: Wintrust Arena, Easy Crazy Hot. 2026: United Center, Pureflow. “Recently” suggests 2026 but needs confirmation.",
+      "photo": null,
+      "candidateVenues": {
+        "2025-09-05": "wintrust",
+        "2026-10-02": "united"
+      }
+    },
+    {
+      "artist": "Frost Children",
+      "venueId": "roxy",
+      "date": "2026-11-13",
+      "candidateDates": [
+        "2026-11-13"
+      ],
+      "status": "matched-public-event",
+      "sources": [
+        "https://www.setlist.fm/setlist/frost-children/2026/the-roxy-at-mahalls-lakewood-oh-537c6b09.html",
+        "https://www.axs.com/artists/1113051/frost-children-tickets?aff=usaffbandsintown&cid=usaffbandsintown&direct=true&page=2"
+      ],
+      "note": "Strong recent Cleveland-area match; venue is in Lakewood. Confirm if a different year was intended.",
+      "photo": null
+    }
+  ]
+}
