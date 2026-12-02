@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ExpandableEntry from "@/components/ExpandableEntry";
+import FishToggle from "@/components/FishToggle";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
           <a href="https://github.com/ryguy3305">GitHub</a>
           <a href="https://www.linkedin.com/in/rcjackman/">LinkedIn</a>
           <a href="/ryan-jackman-resume.pdf">Résumé</a>
+          <FishToggle />
         </nav>
       </header>
 

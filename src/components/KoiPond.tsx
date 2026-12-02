@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { FISH_EVENT, readFishPref } from "@/components/FishToggle";
 
 // Full-page pixel/ASCII pond. Home has koi (click drops food they swim to eat);
 // /concerts has jellyfish. Leaving home sets the koi off as fireworks.
@@ -241,8 +242,18 @@ export default function KoiPond() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const setModeRef = useRef<(mode: Mode) => void>(null);
   const pathname = usePathname();
+  // null until the saved preference is read, so the pond doesn't flash on for people who turned it off.
+  const [enabled, setEnabled] = useState<boolean | null>(null);
 
   useEffect(() => {
+    setEnabled(readFishPref());
+    const onChange = (e: Event) => setEnabled((e as CustomEvent<boolean>).detail);
+    window.addEventListener(FISH_EVENT, onChange);
+    return () => window.removeEventListener(FISH_EVENT, onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
@@ -486,11 +497,11 @@ export default function KoiPond() {
       cancelAnimationFrame(raf);
       setModeRef.current = null;
     };
-  }, []);
+  }, [enabled]);
 
   useEffect(() => {
     setModeRef.current?.(modeFor(pathname));
   }, [pathname]);
 
-  return <canvas ref={canvasRef} className="koi-pond" aria-hidden="true" />;
+  return enabled ? <canvas ref={canvasRef} className="koi-pond" aria-hidden="true" /> : null;
 }

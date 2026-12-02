@@ -19,6 +19,9 @@ body {
 .koi-pond { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
 body > main { position: relative; z-index: 1; text-shadow: 0 0 6px #0b0c0e, 0 0 2px #0b0c0e; }
 .company-logo img[src*="vertiv"] { filter: invert(1); }
+.fish-toggle { padding: 0; border: 0; background: none; font: inherit; color: var(--link); text-decoration: underline; text-decoration-color: #3f5578; text-underline-offset: 3px; cursor: pointer; }
+.fish-toggle:hover { text-decoration-color: currentColor; }
+.fish-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
 a { color: var(--link); text-decoration: underline; text-decoration-color: #3f5578; text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
@@ -117,6 +120,7 @@ h3 { font-size: 15px; font-weight: 500; }
 
 .concert-page { max-width: 1100px; margin: auto; padding: 36px clamp(18px,4vw,48px) 64px; }
 .concert-back { font-size: 14px; }
+.concert-topbar { display: flex; justify-content: space-between; align-items: baseline; }
 .concert-intro { margin: 22px 0; border-bottom: 1px solid #333; }
 .concert-intro h1 { font-size: clamp(40px,6vw,72px); margin-bottom: 12px; }
 .concert-timeline { display: grid; grid-template-columns: minmax(165px,1fr) minmax(0,3fr); gap: clamp(20px,4vw,52px); align-items: start; }
