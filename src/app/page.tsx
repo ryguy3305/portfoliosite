@@ -51,6 +51,9 @@ export default function Home() {
         <ExpandableEntry title="BrandLine" subtitle="Brand guideline auditing tool">
           <p>Built an app that uses Gemini to turn guideline PDFs into rules, then checks color, typography, and copy against them.</p>
         </ExpandableEntry>
+        <ExpandableEntry logo="/logos/nationwide.svg" title="Nationwide SIAM2I Quantathon" subtitle="1st place" date="March 2025">
+          <p><a href="https://www.youtube.com/watch?v=4dQUfS9YN8w">Watch our Quantathon presentation</a></p>
+        </ExpandableEntry>
         <ExpandableEntry logo="/logos/purdue.svg" title="EyeDentify" subtitle="Challenge winner · Boilermake XII">
           <p>Built a computer-vision app that detects signs of eye strain from a live webcam, with blink detection and break reminders.</p>
           <p><a href="https://devpost.com/software/eyedentify-3leky5">View the Devpost project</a></p>
