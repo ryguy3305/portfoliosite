@@ -11,12 +11,14 @@ export default function ExpandableEntry({
   logo,
   title,
   subtitle,
+  award,
   date,
   children,
 }: {
   logo?: string;
   title: React.ReactNode;
   subtitle?: string;
+  award?: string;
   date?: string;
   children: React.ReactNode;
 }) {
@@ -30,7 +32,12 @@ export default function ExpandableEntry({
         {logo && <Logo src={logo} width={logo.includes("ohio-state") ? 40 : logo.includes("nationwide") ? 54 : 72} />}
         <span className="entry-copy">
           <span className="entry-title">{title}</span>
-          {subtitle && <span className="entry-subtitle">{subtitle}</span>}
+          {subtitle && (
+            <span className="entry-subtitle">
+              {award && <><strong className="font-semibold text-amber-200">{award}</strong> · </>}
+              {subtitle}
+            </span>
+          )}
         </span>
         {date && <span className="date">{date}</span>}
         <span className="chevron" aria-hidden="true" />
