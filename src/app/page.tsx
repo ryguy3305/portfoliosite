@@ -6,7 +6,7 @@ export default function Home() {
     <main className="portfolio">
       <header className="intro">
         <h1>Ryan Jackman</h1>
-        <p>I’m studying computer science & engineering at Ohio State (3.86 GPA), graduating in 2027. I’ve worked as a software engineering intern at Wells Fargo and Vertiv.</p>
+        <p>I’m studying computer science & engineering at Ohio State, graduating in 2027. I’ve worked as a software engineering intern at Wells Fargo and Vertiv. I love building things and finding solutions to problems.</p>
         <p>I’m also president of <a href="https://hack.osu.edu/">OHI/O</a> and a TA for Software Startups.</p>
         <p>In my free time, I like going to <Link href="/concerts">concerts</Link>.</p>
         <nav aria-label="Contact and profiles">
