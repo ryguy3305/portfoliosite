@@ -51,13 +51,13 @@ export default function Home() {
           <p>Built a computer-vision app that detects signs of eye strain from a live webcam, with blink detection and break reminders.</p>
           <p><a href="https://devpost.com/software/eyedentify-3leky5">View the Devpost project</a></p>
         </ExpandableEntry>
-        <ExpandableEntry logo="/logos/riot-games.svg" title="Player Signals" award="2nd place" subtitle="Riot Games hackathon">
+        <ExpandableEntry logo="/logos/riot-games.svg" title="Player Signals" award="2nd place" subtitle="Riot Games hackathon" date="November 2026">
           <p>Built a game simulator for a team AI pipeline that turns player feedback into tested balance patches. Simulates up to 10,000 seeded battles per patch.</p>
         </ExpandableEntry>
-        <ExpandableEntry logo="/logos/boxart.webp" title="BoxArt" subtitle="Game review app">
+        <ExpandableEntry logo="/logos/boxart.webp" title="BoxArt" subtitle="Game review app" date="November 2026–present">
           <p>Built a Letterboxd-style game review app with a 27-endpoint REST API. Cached 1,100+ games in Postgres, cutting lookups from 200–500 ms to under 10 ms.</p>
         </ExpandableEntry>
-        <ExpandableEntry logo="/logos/brandline.webp" title="BrandLine" subtitle="Brand guideline auditing tool">
+        <ExpandableEntry logo="/logos/brandline.webp" title="BrandLine" subtitle="Brand guideline auditing tool" date="March 2026">
           <p>Built an app that uses Gemini to turn guideline PDFs into rules, then checks color, typography, and copy against them.</p>
         </ExpandableEntry>
       </section>
