@@ -32,7 +32,7 @@ type Ripple = { x: number; y: number; born: number };
 type Cell = { color: RGB; alpha: number; glyph?: string };
 type Jelly = { x: number; y: number; vx: number; r: number; color: RGB; phase: number; speed: number; seed: number; depth: number; tentacles: number; fade: number; leaving?: boolean };
 type Mode = "koi" | "jelly";
-type Particle = { x: number; y: number; vx: number; vy: number; color: RGB; born: number; life: number; glyph?: string };
+type Particle = { x: number; y: number; vx: number; vy: number; color: RGB; born: number; life: number; glyph?: string; ox?: number; oy?: number };
 
 const WHITE: RGB = [238, 234, 228];
 const RED: RGB = [214, 50, 38];
@@ -297,24 +297,26 @@ export default function KoiPond() {
       }
     };
 
-    // Burst a koi into a firework made of its own pixels plus a ring of sparks.
+    // Burst a koi into a firework: an even outer shell in its own colors and an inner ring of stage light.
     const explode = (f: Fish, now: number) => {
-      const pixels = new Map<number, Cell>();
-      rasterizeFish(f, pixels, cols);
-      const { x: cx, y: cy } = f.spine[3];
-      for (const [key, cell] of pixels) {
-        const x = (key % cols + 0.5) * CELL, y = (Math.floor(key / cols) + 0.5) * CELL;
-        const a = Math.atan2(y - cy, x - cx) + (Math.random() - 0.5) * 1.2;
-        const sp = 60 + Math.random() * 200;
-        particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, color: cell.color, born: now, life: 1200 + Math.random() * 900, glyph: Math.random() < 0.3 ? "*" : undefined });
+      const { x: cx, y: cy } = f.spine[0];
+      const shell = mix(f.pattern(0.5, 0, f.seed), WHITE, 0.25);
+      const inner = STAGE_LIGHTS[Math.floor(Math.random() * STAGE_LIGHTS.length)];
+      const size = 0.8 + Math.random() * 0.5;
+      const spin = Math.random() * Math.PI;
+      for (let i = 0; i < 28; i++) {
+        const a = spin + (i / 28) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+        const sp = 230 * size * (0.7 + Math.random() * 0.35);
+        particles.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, color: shell, born: now, life: 1500 + Math.random() * 500, ox: cx, oy: cy });
       }
-      for (let i = 0; i < 40; i++) {
-        const a = (i / 40) * Math.PI * 2 + Math.random() * 0.1;
-        const sp = 200 + Math.random() * 90;
-        const color = Math.random() < 0.5 ? STAGE_LIGHTS[Math.floor(Math.random() * STAGE_LIGHTS.length)] : mix(f.pattern(Math.random(), Math.random() * 2 - 1, f.seed), [255, 255, 255], 0.35);
-        particles.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, color, born: now, life: 1300 + Math.random() * 700, glyph: "*" });
+      for (let i = 0; i < 14; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 70 * size + Math.random() * 60;
+        particles.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, color: inner, born: now, life: 1000 + Math.random() * 400, ox: cx, oy: cy });
       }
-      particles.push({ x: cx, y: cy, vx: 0, vy: 0, color: [255, 255, 255], born: now, life: 220, glyph: "@" });
+      for (const [dx, dy] of [[0, 0], [CELL, 0], [-CELL, 0], [0, CELL], [0, -CELL]]) {
+        particles.push({ x: cx + dx, y: cy + dy, vx: 0, vy: 0, color: [255, 255, 255], born: now, life: 180 });
+      }
       f.exploded = true;
     };
 
@@ -391,8 +393,8 @@ export default function KoiPond() {
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         if (now - p.born > p.life) { particles.splice(i, 1); continue; }
-        p.vx *= 1 - 1.2 * dt;
-        p.vy = p.vy * (1 - 1.2 * dt) + 90 * dt;
+        p.vx *= 1 - 1.6 * dt;
+        p.vy = p.vy * (1 - 1.6 * dt) + 70 * dt;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
       }
@@ -421,12 +423,30 @@ export default function KoiPond() {
       }
       for (const j of jellies) rasterizeJelly(j, cells, cols);
       for (const f of fish) rasterizeFish(f, cells, cols);
+      const putSpark = (x: number, y: number, cell: Cell) => {
+        const c = Math.floor(x / CELL), r = Math.floor(y / CELL);
+        if (c < 0 || c >= cols || r < 0) return;
+        const key = r * cols + c;
+        if ((cells.get(key)?.alpha ?? 0) < cell.alpha) cells.set(key, cell);
+      };
       for (const p of particles) {
-        const c = Math.floor(p.x / CELL), r = Math.floor(p.y / CELL);
-        if (c < 0 || c >= cols || r < 0) continue;
-        const fade = (1 - (now - p.born) / p.life) ** 1.2;
-        const twinkle = p.glyph ? 0.65 + 0.35 * Math.sin(now / 60 + p.x) : 1;
-        cells.set(r * cols + c, { color: p.color, alpha: fade * twinkle, glyph: p.glyph });
+        const age = (now - p.born) / p.life;
+        const fade = (1 - age) ** 1.2;
+        if (p.ox === undefined || p.oy === undefined) {
+          const twinkle = p.glyph ? 0.65 + 0.35 * Math.sin(now / 60 + p.x) : 1;
+          putSpark(p.x, p.y, { color: p.color, alpha: fade * twinkle, glyph: p.glyph });
+          continue;
+        }
+        // Streaking spark: bright head, a fading tail behind it, crackling as it burns out.
+        const crackle = age > 0.7 ? (Math.sin(now / 40 + p.x * 3) > 0 ? 1 : 0.3) : 1;
+        putSpark(p.x, p.y, { color: mix(p.color, WHITE, 0.3), alpha: fade * crackle, glyph: age > 0.7 ? "*" : undefined });
+        // Tail runs back toward the burst center (shortening as it burns), so bursts read as radiating spokes.
+        const dx = p.x - p.ox, dy = p.y - p.oy;
+        const steps = Math.min(7, Math.floor((Math.hypot(dx, dy) * 0.6 * (1 - age)) / CELL));
+        for (let k = 1; k <= steps; k++) {
+          const t = (k * CELL) / (Math.hypot(dx, dy) || 1);
+          putSpark(p.x - dx * t, p.y - dy * t, { color: p.color, alpha: fade * (1 - k / (steps + 1)) * 0.85, glyph: k > steps / 2 ? "." : undefined });
+        }
       }
 
       ctx.font = `bold ${CELL + 1}px ui-monospace, Menlo, Consolas, monospace`;
