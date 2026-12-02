@@ -42,7 +42,7 @@ export default function Home() {
 
       <section aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
-        <ExpandableEntry title="Player Signals" subtitle="2nd place · Riot Games challenge">
+        <ExpandableEntry logo="/logos/riot-games.svg" title="Player Signals" subtitle="2nd place · Riot Games challenge">
           <p>Built a game simulator for a team AI pipeline that turns player feedback into tested balance patches. Simulates up to 10,000 seeded battles per patch.</p>
         </ExpandableEntry>
         <ExpandableEntry title="BoxArt" subtitle="Game review app">
