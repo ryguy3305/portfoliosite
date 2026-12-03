@@ -53,7 +53,7 @@ export default function Home() {
         <ExpandableEntry logo="/logos/brandline.webp" title="BrandLine" subtitle="Brand guideline auditing tool" date="March 2026">
           <p>Built an app that uses Gemini to turn guideline PDFs into rules, then checks color, typography, and copy against them.</p>
         </ExpandableEntry>
-        <ExpandableEntry logo="/logos/nationwide.svg" title="SIAM2I Quantathon" award="1st place" subtitle="Nationwide" date="March 2025">
+        <ExpandableEntry logo="/logos/nationwide.svg" title="SIAM2I Quantathon" award="1st place" subtitle="Nationwide Insurance Quantathon" date="March 2025">
           <p><a href="https://www.youtube.com/watch?v=4dQUfS9YN8w">Watch our Quantathon presentation</a></p>
         </ExpandableEntry>
         <ExpandableEntry logo="/logos/purdue.svg" title="EyeDentify" date="February 2025" award="1st place" subtitle="Boilermake XII, Roboflow track">
