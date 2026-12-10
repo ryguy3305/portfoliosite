@@ -11,6 +11,7 @@ export default function Home() {
         <p>I’m studying computer science & engineering at Ohio State, graduating in 2027. I’ve worked as a software engineering intern at Wells Fargo and Vertiv. I love building things and finding solutions to problems.</p>
         <p>I’m also president of <a href="https://hack.osu.edu/">OHI/O</a> and a TA for Software Startups.</p>
         <p>In my free time, I like going to <Link href="/concerts">concerts</Link>.</p>
+        <p>The koi in the background were made by visitors. <Link href="/sign">Sign my site and add a fish to the pond</Link>.</p>
         <nav aria-label="Contact and profiles">
           <a href="mailto:ryguy3305@gmail.com">Email</a>
           <a href="https://github.com/ryguy3305">GitHub</a>

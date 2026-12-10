@@ -3,42 +3,19 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FISH_EVENT, readFishPref } from "@/components/FishToggle";
+import { CELL, FISH_SIGNED_EVENT, SEGMENTS, SPACING, VARIETIES, WHITE, drawCells, hash, lookFor, mix, noise, rasterizeFish, type Cell, type Fish, type RGB, type SignedFish } from "@/lib/koi";
 
 // Full-page pixel/ASCII pond. Home has koi (click drops food they swim to eat);
 // /concerts has jellyfish. Leaving home sets the koi off as fireworks.
-const CELL = 9;
-const GAP = 1.5;
+// Koi are drawn from fish visitors signed on /sign; hovering or tapping one shows who signed it.
 const FRAME_MS = 1000 / 30;
-const SEGMENTS = 13;
-const SPACING = 8;
-const EDGE_GLYPHS = "#%*+=";
 
-type RGB = [number, number, number];
-type Point = { x: number; y: number };
-type Fish = {
-  spine: Point[];
-  angle: number;
-  speed: number;
-  scale: number;
-  seed: number;
-  depth: number;
-  phase: number;
-  pattern: (s: number, side: number, seed: number) => RGB;
-  launch?: { start: number; targetY: number };
-  exploded?: boolean;
-};
 type Food = { x: number; y: number; born: number };
 type Ripple = { x: number; y: number; born: number };
-type Cell = { color: RGB; alpha: number; glyph?: string };
 type Jelly = { x: number; y: number; vx: number; r: number; color: RGB; phase: number; speed: number; seed: number; depth: number; tentacles: number; fade: number; leaving?: boolean };
 type Mode = "koi" | "jelly";
 type Particle = { x: number; y: number; vx: number; vy: number; color: RGB; born: number; life: number; glyph?: string; ox?: number; oy?: number };
 
-const WHITE: RGB = [238, 234, 228];
-const RED: RGB = [214, 50, 38];
-const ORANGE: RGB = [242, 122, 32];
-const GOLD: RGB = [240, 188, 62];
-const BLACK: RGB = [34, 34, 38];
 const STAGE_LIGHTS: RGB[] = [[80, 220, 255], [255, 80, 200], [120, 255, 140], [255, 230, 120]];
 const JELLY_COLORS: RGB[] = [[255, 110, 200], [170, 120, 255], [90, 220, 255], [255, 150, 120], [120, 255, 210]];
 const JELLY_GLYPHS = "*+=:";
@@ -46,37 +23,9 @@ const JELLY_GLYPHS = "*+=:";
 const modeFor = (path: string): Mode => (path.startsWith("/concerts") ? "jelly" : "koi");
 const creatureCount = (W: number, H: number) => Math.round(Math.min(16, Math.max(6, (W * H) / 90000)));
 
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-
-function hash(x: number, y = 0) {
-  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
-  return n - Math.floor(n);
-}
-
-function noise(x: number, y = 0) {
-  const ix = Math.floor(x), iy = Math.floor(y);
-  const fx = x - ix, fy = y - iy;
-  const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
-  const top = hash(ix, iy) * (1 - sx) + hash(ix + 1, iy) * sx;
-  const bottom = hash(ix, iy + 1) * (1 - sx) + hash(ix + 1, iy + 1) * sx;
-  return top * (1 - sy) + bottom * sy;
-}
-
-// Koi varieties: color at body position s (0 head → 1 tail) and side (-1..1).
-const VARIETIES: Fish["pattern"][] = [
-  (s, side, seed) => (noise(s * 5 + seed, side * 1.5 + seed) > 0.5 ? RED : WHITE), // kohaku
-  (s, side, seed) => (noise(s * 4 + seed, side * 2) > 0.58 ? BLACK : noise(s * 5 + seed * 2, side * 1.5) > 0.45 ? RED : WHITE), // showa
-  (s, side, seed) => (noise(s * 5 + seed, side * 1.5) > 0.5 ? RED : noise(s * 9 + seed, side * 3) > 0.72 ? BLACK : WHITE), // sanke
-  (s, side) => (s < 0.16 && Math.abs(side) < 0.55 ? RED : WHITE), // tancho
-  (s, side, seed) => mix(ORANGE, GOLD, noise(s * 3 + seed, side)), // orange ogon
-  (s, side, seed) => mix(GOLD, WHITE, 0.25 * noise(s * 4 + seed, side)), // yamabuki
-];
-
-const bodyWidth = (s: number) => (s < 0.25 ? 0.55 + 0.45 * Math.sin((s / 0.25) * (Math.PI / 2)) : 1 - 0.85 * ((s - 0.25) / 0.75) ** 1.2);
-
 // fromEdge: start just off-screen and swim inward (used when koi return after fireworks).
-function makeFish(W: number, H: number, i: number, fromEdge = false): Fish {
+// signed: the visitor-made fish to draw; without one it's one of the stock varieties.
+function makeFish(W: number, H: number, i: number, fromEdge = false, signed?: SignedFish): Fish {
   const scale = 0.85 + Math.random() * 0.5;
   let x = Math.random() * W, y = Math.random() * H;
   if (fromEdge) {
@@ -96,82 +45,9 @@ function makeFish(W: number, H: number, i: number, fromEdge = false): Fish {
     seed: Math.random() * 100,
     depth: 0.55 + Math.random() * 0.45,
     phase: Math.random() * 10,
-    pattern: VARIETIES[i % VARIETIES.length],
+    pattern: lookFor({ variety: i % VARIETIES.length, seed: 0, colors: null, paint: null }).pattern,
+    ...(signed && { ...lookFor(signed), signer: { name: signed.name, message: signed.message } }),
   };
-}
-
-function rasterizeFish(f: Fish, cells: Map<number, Cell>, cols: number) {
-  const n = f.spine.length;
-  const maxW = 14 * f.scale;
-  // Swimming undulation grows toward the tail.
-  const pts = f.spine.map((p, i) => {
-    const a = i === 0 ? f.angle : Math.atan2(f.spine[i - 1].y - p.y, f.spine[i - 1].x - p.x);
-    const wave = Math.sin(f.phase - i * 0.55) * 3.2 * f.scale * (i / n);
-    return { x: p.x - Math.sin(a) * wave, y: p.y + Math.cos(a) * wave };
-  });
-  const tail = pts[n - 1], before = pts[n - 2];
-  const tdx = tail.x - before.x, tdy = tail.y - before.y, tlen = Math.hypot(tdx, tdy) || 1;
-  const dir = { x: tdx / tlen, y: tdy / tlen };
-  const tailLen = 3.2 * SPACING * f.scale;
-  const neck = pts[3];
-  const finAngle = Math.atan2(pts[2].y - pts[4].y, pts[2].x - pts[4].x);
-  const finR = maxW * (0.55 + 0.12 * Math.sin(f.phase * 1.7));
-
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  for (const p of pts) { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); }
-  const pad = tailLen + maxW * 2;
-  const c0 = Math.floor((minX - pad) / CELL), c1 = Math.ceil((maxX + pad) / CELL);
-  const r0 = Math.floor((minY - pad) / CELL), r1 = Math.ceil((maxY + pad) / CELL);
-  const shade = (col: RGB) => mix([11, 12, 14], col, f.depth);
-
-  for (let r = r0; r <= r1; r++) {
-    for (let c = c0; c <= c1; c++) {
-      if (c < 0 || c >= cols || r < 0) continue;
-      const px = (c + 0.5) * CELL, py = (r + 0.5) * CELL;
-
-      // Nearest point on the spine
-      let best = Infinity, bestS = 0, bestSide = 0;
-      for (let i = 0; i < n - 1; i++) {
-        const a = pts[i], b = pts[i + 1];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const t = clamp01(((px - a.x) * dx + (py - a.y) * dy) / (dx * dx + dy * dy || 1));
-        const qx = a.x + t * dx, qy = a.y + t * dy;
-        const d = Math.hypot(px - qx, py - qy);
-        if (d < best) { best = d; bestS = (i + t) / (n - 1); bestSide = Math.sign(dx * (py - a.y) - dy * (px - a.x)) * d; }
-      }
-
-      const key = r * cols + c;
-      const w = maxW * bodyWidth(bestS);
-      if (best < w) {
-        const color = shade(f.pattern(bestS, bestSide / w, f.seed));
-        const edge = best > w - CELL * 0.4;
-        cells.set(key, { color, alpha: 1, glyph: edge ? EDGE_GLYPHS[Math.floor(hash(c, r) * EDGE_GLYPHS.length)] : undefined });
-        continue;
-      }
-      if (cells.get(key)?.alpha === 1) continue;
-
-      // Translucent tail fin, fanning and flicking side to side
-      const rx = px - tail.x, ry = py - tail.y;
-      const along = rx * dir.x + ry * dir.y;
-      const lat = dir.x * ry - dir.y * rx - Math.sin(f.phase * 1.2) * along * 0.35;
-      if (along > 0 && along < tailLen) {
-        const k = along / tailLen;
-        const halfW = maxW * (0.15 + 0.75 * k);
-        const notch = k > 0.65 && Math.abs(lat) < halfW * 0.35 * ((k - 0.65) / 0.35);
-        if (Math.abs(lat) < halfW && !notch) {
-          cells.set(key, { color: shade(mix(f.pattern(1, lat / halfW, f.seed), WHITE, 0.3)), alpha: 0.5, glyph: k > 0.6 ? "'" : undefined });
-          continue;
-        }
-      }
-
-      // Pectoral fins just behind the head
-      for (const side of [-1, 1]) {
-        const fx = neck.x + Math.cos(finAngle + side * 2.1) * maxW * 1.1;
-        const fy = neck.y + Math.sin(finAngle + side * 2.1) * maxW * 1.1;
-        if (Math.hypot(px - fx, py - fy) < finR) cells.set(key, { color: shade(mix(f.pattern(0.2, side, f.seed), WHITE, 0.35)), alpha: 0.45 });
-      }
-    }
-  }
 }
 
 // fadeIn: start invisible and glow in place (used when jellies replace the koi).
@@ -240,21 +116,27 @@ function rasterizeJelly(j: Jelly, cells: Map<number, Cell>, cols: number) {
 
 export default function KoiPond() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
   const setModeRef = useRef<(mode: Mode) => void>(null);
   const pathname = usePathname();
   // null until the saved preference is read, so the pond doesn't flash on for people who turned it off.
   const [enabled, setEnabled] = useState<boolean | null>(null);
+  // Signed fish for this visit (random, from /api/fish); null until loaded so stock koi don't swap out mid-swim.
+  const [pool, setPool] = useState<SignedFish[] | null>(null);
 
   useEffect(() => {
     setEnabled(readFishPref());
+    fetch("/api/fish").then(r => (r.ok ? r.json() : [])).catch(() => []).then(setPool);
     const onChange = (e: Event) => setEnabled((e as CustomEvent<boolean>).detail);
     window.addEventListener(FISH_EVENT, onChange);
     return () => window.removeEventListener(FISH_EVENT, onChange);
   }, []);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !pool) return;
+    const signed = [...pool];
     const canvas = canvasRef.current;
+    const label = labelRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -268,6 +150,9 @@ export default function KoiPond() {
     const particles: Particle[] = [];
     let respawnAt = 0;
     let raf = 0, last = performance.now();
+    let pointer: { x: number; y: number } | null = null;
+    // Only signed fish swim here, so an unsigned pond is empty.
+    const koiCount = () => Math.min(creatureCount(W, H), signed.length);
 
     const resize = () => {
       W = window.innerWidth;
@@ -279,8 +164,8 @@ export default function KoiPond() {
       cols = Math.ceil(W / CELL);
       const count = creatureCount(W, H);
       if (mode === "koi") {
-        while (fish.length < count) fish.push(makeFish(W, H, fish.length));
-        fish = fish.slice(0, count).sort((a, b) => a.depth - b.depth);
+        while (fish.length < koiCount()) fish.push(makeFish(W, H, fish.length, false, signed[fish.length]));
+        fish = fish.slice(0, koiCount()).sort((a, b) => a.depth - b.depth);
       } else if (!respawnAt && !fish.length) {
         while (jellies.length < count) jellies.push(makeJelly(W, H, jellies.length));
       }
@@ -376,7 +261,7 @@ export default function KoiPond() {
       if (respawnAt && now >= respawnAt) {
         respawnAt = 0;
         const count = creatureCount(W, H);
-        if (mode === "koi") fish = Array.from({ length: count }, (_, i) => makeFish(W, H, i, true)).sort((a, b) => a.depth - b.depth);
+        if (mode === "koi") fish = Array.from({ length: koiCount() }, (_, i) => makeFish(W, H, i, true, signed[i])).sort((a, b) => a.depth - b.depth);
         else jellies = Array.from({ length: count }, (_, i) => makeJelly(W, H, i, true));
       }
       for (const j of jellies) {
@@ -449,16 +334,7 @@ export default function KoiPond() {
         }
       }
 
-      ctx.font = `bold ${CELL + 1}px ui-monospace, Menlo, Consolas, monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      for (const [key, cell] of cells) {
-        const c = key % cols, r = Math.floor(key / cols);
-        const [cr, cg, cb] = cell.color;
-        ctx.fillStyle = `rgba(${cr | 0},${cg | 0},${cb | 0},${cell.alpha})`;
-        if (cell.glyph) ctx.fillText(cell.glyph, (c + 0.5) * CELL, (r + 0.5) * CELL);
-        else ctx.fillRect(c * CELL + GAP / 2, r * CELL + GAP / 2, CELL - GAP, CELL - GAP);
-      }
+      drawCells(ctx, cells, cols);
     };
 
     const tick = (now: number) => {
@@ -467,12 +343,42 @@ export default function KoiPond() {
       update(now, Math.min(0.1, (now - last) / 1000));
       last = now;
       draw(now);
+      updateLabel();
+    };
+
+    // Name tag for the signed koi under the pointer (topmost first).
+    const updateLabel = () => {
+      if (!label) return;
+      const hit = pointer && mode === "koi" && [...fish].reverse().find(f => f.signer && !f.launch && f.spine.some(p => Math.hypot(p.x - pointer!.x, p.y - pointer!.y) < 14 * f.scale));
+      if (!hit || !hit.signer) { label.hidden = true; return; }
+      label.hidden = false;
+      (label.firstChild as HTMLElement).textContent = hit.signer.name;
+      (label.lastChild as HTMLElement).textContent = hit.signer.message ?? "";
+      label.style.left = `${Math.min(pointer!.x + 14, W - label.offsetWidth - 8)}px`;
+      label.style.top = `${pointer!.y + 16}px`;
+    };
+    const onPointerMove = (e: PointerEvent) => { pointer = { x: e.clientX, y: e.clientY }; updateLabel(); };
+    const onPointerLeave = () => { pointer = null; updateLabel(); };
+
+    // A freshly signed fish swims in from the edge, taking the place of a stock koi if the pond is full.
+    const onSigned = (e: Event) => {
+      const s = (e as CustomEvent<SignedFish>).detail;
+      signed.unshift(s);
+      if (mode !== "koi") return;
+      const f = makeFish(W, H, 0, !reduceMotion, s);
+      f.depth = 1;
+      const stock = fish.findIndex(x => !x.signer && !x.launch);
+      if (fish.length >= creatureCount(W, H) && stock >= 0) fish.splice(stock, 1);
+      fish.push(f);
+      if (reduceMotion) draw(performance.now());
     };
 
     const onClick = (e: MouseEvent) => {
       if ((e.target as Element).closest("a, button, input, textarea, select, summary, [role=button]")) return;
       const now = performance.now();
       ripples.push({ x: e.clientX, y: e.clientY, born: now });
+      pointer = { x: e.clientX, y: e.clientY };
+      updateLabel();
       if (mode === "koi") {
         for (let i = 0; i < 4; i++) food.push({ x: e.clientX + (Math.random() - 0.5) * 30, y: e.clientY + (Math.random() - 0.5) * 30, born: now });
       } else {
@@ -502,7 +408,7 @@ export default function KoiPond() {
         respawnAt = 0;
         if (reduceMotion) jellies = [];
         for (const j of jellies) j.leaving = true;
-        fish = Array.from({ length: count }, (_, i) => makeFish(W, H, i, !reduceMotion)).sort((a, b) => a.depth - b.depth);
+        fish = Array.from({ length: koiCount() }, (_, i) => makeFish(W, H, i, !reduceMotion, signed[i])).sort((a, b) => a.depth - b.depth);
       }
       if (reduceMotion) draw(now);
     };
@@ -510,18 +416,30 @@ export default function KoiPond() {
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("click", onClick);
+    window.addEventListener("pointermove", onPointerMove);
+    document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener(FISH_SIGNED_EVENT, onSigned);
     if (!reduceMotion) raf = requestAnimationFrame(tick);
     return () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("click", onClick);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener(FISH_SIGNED_EVENT, onSigned);
       cancelAnimationFrame(raf);
       setModeRef.current = null;
     };
-  }, [enabled]);
+  }, [enabled, pool]);
 
   useEffect(() => {
     setModeRef.current?.(modeFor(pathname));
   }, [pathname]);
 
-  return enabled ? <canvas ref={canvasRef} className="koi-pond" aria-hidden="true" /> : null;
+  if (!enabled || !pool) return null;
+  return (
+    <>
+      <canvas ref={canvasRef} className="koi-pond" aria-hidden="true" />
+      <div ref={labelRef} className="koi-label" hidden><strong /><span /></div>
+    </>
+  );
 }
