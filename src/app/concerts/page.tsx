@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ConcertTimeline from "@/components/ConcertTimeline";
+import ConcertSpotlight from "@/components/ConcertSpotlight";
 import FishToggle from "@/components/FishToggle";
 
 export const metadata: Metadata = {
@@ -10,15 +10,13 @@ export const metadata: Metadata = {
 
 export default function Concerts() {
   return (
-    <main className="concert-page">
-      <div className="concert-topbar">
-        <Link href="/" className="concert-back">Ryan Jackman</Link>
-        <FishToggle className="concert-back" />
-      </div>
-      <header className="concert-intro">
+    <main className="portfolio">
+      <Link href="/" className="concert-home">← Ryan Jackman</Link>
+      <FishToggle className="home-fish-toggle" />
+      <header className="intro">
         <h1>Concerts</h1>
       </header>
-      <ConcertTimeline />
+      <ConcertSpotlight />
     </main>
   );
 }
