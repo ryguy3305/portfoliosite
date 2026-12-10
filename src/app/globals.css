@@ -22,6 +22,8 @@ body > main { position: relative; z-index: 1; text-shadow: 0 0 6px #0b0c0e, 0 0 
 .fish-toggle { padding: 0; border: 0; background: none; font: inherit; color: var(--link); text-decoration: underline; text-decoration-color: #3f5578; text-underline-offset: 3px; cursor: pointer; }
 .fish-toggle:hover { text-decoration-color: currentColor; }
 .fish-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
+.home-fish-toggle { position: absolute; top: 36px; right: 28px; font-size: 14px; }
+@media (max-width: 520px) { .home-fish-toggle { top: 14px; right: 24px; } }
 a { color: var(--link); text-decoration: underline; text-decoration-color: #3f5578; text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }

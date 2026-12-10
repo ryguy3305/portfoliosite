@@ -5,6 +5,7 @@ import FishToggle from "@/components/FishToggle";
 export default function Home() {
   return (
     <main className="portfolio">
+      <FishToggle className="home-fish-toggle" />
       <header className="intro">
         <h1>Ryan Jackman</h1>
         <p>I’m studying computer science & engineering at Ohio State, graduating in 2027. I’ve worked as a software engineering intern at Wells Fargo and Vertiv. I love building things and finding solutions to problems.</p>
@@ -15,7 +16,6 @@ export default function Home() {
           <a href="https://github.com/ryguy3305">GitHub</a>
           <a href="https://www.linkedin.com/in/rcjackman/">LinkedIn</a>
           <a href="/ryan-jackman-resume.pdf">Résumé</a>
-          <FishToggle />
         </nav>
       </header>
 
