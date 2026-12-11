@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { checkBotId } from "botid/server";
 import { db } from "@/lib/db";
 import type { SignedFish } from "@/lib/koi";
 import { checkSignature } from "@/lib/signing";
@@ -17,6 +18,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if ((await checkBotId()).isBot) return Response.json({ error: "Only real people can sign the pond." }, { status: 403 });
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return Response.json({ error: "Bad request." }, { status: 400 });
   // Honeypot: people never see this field, bots fill it in. Pretend it worked.
