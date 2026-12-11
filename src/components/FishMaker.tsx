@@ -171,7 +171,7 @@ export default function FishMaker() {
 
       <label className="maker-field">
         <span>Your name</span>
-        <input value={name} onChange={e => setName(e.target.value)} maxLength={NAME_MAX} required autoComplete="name" />
+        <input value={name} onChange={e => setName(e.target.value)} maxLength={NAME_MAX} autoComplete="name" />
       </label>
       <label className="maker-field">
         <span>A short message <em>(optional)</em></span>

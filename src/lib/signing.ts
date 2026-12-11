@@ -13,7 +13,8 @@ export type Signature = FishDesign & { name: string; message: string | null };
 export function checkSignature(body: Record<string, unknown>): Signature | string {
   const name = clean(body.name);
   const message = clean(body.message);
-  if (!name) return "Sign your name first.";
+  // Blank, or just "fish" (people kept naming the fish instead of signing).
+  if (!name || name.replace(/[^a-z]/gi, "").toLowerCase() === "fish") return "This is for your name, not your fish’s!";
   if (name.length > NAME_MAX) return `Keep your name to ${NAME_MAX} characters.`;
   if (message.length > MESSAGE_MAX) return `Keep your message to ${MESSAGE_MAX} characters.`;
   if (LINK_RE.test(name) || LINK_RE.test(message)) return "Links aren’t allowed.";
