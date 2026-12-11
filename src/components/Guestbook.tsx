@@ -5,7 +5,7 @@ import { CELL, FISH_SIGNED_EVENT, SEGMENTS, SPACING, drawCells, lookFor, rasteri
 
 const DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-// A still picture of one signed fish, head right, so the admin can see what they're deleting.
+// A still picture of the signed fish, facing right.
 const THUMB_SCALE = 2;
 const THUMB_W = Math.ceil(((SEGMENTS - 1 + 3.2) * SPACING * THUMB_SCALE + 2 * CELL) / CELL) * CELL;
 const THUMB_H = Math.ceil((56 * THUMB_SCALE) / CELL) * CELL;
@@ -65,7 +65,7 @@ export default function Guestbook({ entries, admin = false }: { entries: SignedF
         <ul className="guestbook">
           {list.map(f => (
             <li key={f.id}>
-              {admin && <FishThumb fish={f} />}
+              <FishThumb fish={f} />
               <div>
                 <strong>{f.name}</strong>
                 {f.message && <p>{f.message}</p>}
