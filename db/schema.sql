@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS fish (
   colors text,       -- the variety's colors as palette digits
   paint text,        -- PAINT_ROWS × PAINT_COLS palette digits, when painted
   ip_hash text NOT NULL,
+  ip text,           -- the signer's IP, for tracking down trolls
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS fish_ip_recent ON fish (ip_hash, created_at);
+ALTER TABLE fish ADD COLUMN IF NOT EXISTS ip text;

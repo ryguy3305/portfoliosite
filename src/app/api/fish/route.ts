@@ -32,8 +32,8 @@ export async function POST(req: Request) {
   if (count >= PER_HOUR) return Response.json({ error: "That’s plenty of fish for now. Try again in an hour." }, { status: 429 });
 
   const [fish] = await sql`
-    INSERT INTO fish (name, message, variety, seed, colors, paint, ip_hash)
-    VALUES (${sig.name}, ${sig.message}, ${sig.variety}, ${sig.seed}, ${sig.colors}, ${sig.paint}, ${ipHash})
+    INSERT INTO fish (name, message, variety, seed, colors, paint, ip_hash, ip)
+    VALUES (${sig.name}, ${sig.message}, ${sig.variety}, ${sig.seed}, ${sig.colors}, ${sig.paint}, ${ipHash}, ${ip})
     RETURNING id, name, message, variety, seed, colors, paint, created_at`;
   return Response.json(fish as SignedFish, { status: 201 });
 }
