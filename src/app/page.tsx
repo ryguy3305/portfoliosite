@@ -8,7 +8,7 @@ export default function Home() {
       <FishToggle className="home-fish-toggle" />
       <header className="intro">
         <h1>Ryan Jackman</h1>
-        <p>I’m studying computer science & engineering at Ohio State, graduating in 2027. I’ve worked as a software engineering intern at Wells Fargo and Vertiv. I love building things and finding solutions to problems.</p>
+        <p>I’m studying computer science & engineering at Ohio State, graduating in 2027. I’ve worked as a software engineering intern at Wells Fargo and a computer engineering intern at Vertiv. I love building things and finding solutions to problems.</p>
         <p>I’m also president of <a href="https://hack.osu.edu/">OHI/O</a> and a TA for Software Startups.</p>
         <p>In my free time, I like going to <Link href="/concerts">concerts</Link>.</p>
         <p>The koi in the background were made by visitors. <Link href="/sign">Sign my site and add a fish to the pond</Link>.</p>
@@ -25,7 +25,7 @@ export default function Home() {
         <ExpandableEntry logo="/logos/wells-fargo.svg" title="Wells Fargo" subtitle="Software Engineer Intern" date="Summer 2026">
           <ul><li>Retired a deprecated integration across Azure-hosted CRM workflows used by 1,500+ people.</li><li>Traced integrations across 21 upstream applications and documented fixes for production release and audit.</li><li>Evaluated Copilot and AI agents, cutting implementation time by about 50% with tests and code review.</li></ul>
         </ExpandableEntry>
-        <ExpandableEntry logo="/logos/vertiv.svg" title="Vertiv" subtitle="Software Engineering Intern · Columbus" date="Summer 2025">
+        <ExpandableEntry logo="/logos/vertiv.svg" title="Vertiv" subtitle="Computer Engineering Intern · Columbus" date="Summer 2025">
           <ul><li>Built and owned a full-stack developer platform adopted by 15+ engineers.</li><li>Cut environment setup time by 40–60% and replaced a six-step deployment process with a one-click workflow.</li></ul>
         </ExpandableEntry>
         <ExpandableEntry logo="/logos/ohio-state.svg" title="Ohio State University" subtitle="Teaching Assistant · CSE 5251: Software Startups" date="Aug. 2026–present">
