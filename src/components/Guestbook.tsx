@@ -1,9 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { FISH_SIGNED_EVENT, type SignedFish } from "@/lib/koi";
+import { useEffect, useRef, useState } from "react";
+import { CELL, FISH_SIGNED_EVENT, SEGMENTS, SPACING, drawCells, lookFor, rasterizeFish, type Cell, type SignedFish } from "@/lib/koi";
 
 const DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+// A still picture of one signed fish, head right, so the admin can see what they're deleting.
+const THUMB_SCALE = 2;
+const THUMB_W = Math.ceil(((SEGMENTS - 1 + 3.2) * SPACING * THUMB_SCALE + 2 * CELL) / CELL) * CELL;
+const THUMB_H = Math.ceil((56 * THUMB_SCALE) / CELL) * CELL;
+function FishThumb({ fish }: { fish: SignedFish }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current, ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = THUMB_W * dpr;
+    canvas.height = THUMB_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const headX = THUMB_W - CELL, cols = THUMB_W / CELL, cells = new Map<number, Cell>();
+    rasterizeFish({
+      spine: Array.from({ length: SEGMENTS }, (_, k) => ({ x: headX - k * SPACING * THUMB_SCALE, y: THUMB_H / 2 })),
+      angle: 0, speed: 0, scale: THUMB_SCALE, depth: 1, phase: 0, still: true, ...lookFor(fish),
+    }, cells, cols);
+    drawCells(ctx, cells, cols);
+  }, [fish]);
+  return <canvas ref={ref} className="guestbook-fish" style={{ width: THUMB_W, height: THUMB_H }} aria-label={`${fish.name}’s fish`} />;
+}
 
 // Everyone who signed, newest first. With admin, asks for the password and adds delete buttons.
 export default function Guestbook({ entries, admin = false }: { entries: SignedFish[]; admin?: boolean }) {
@@ -42,6 +65,7 @@ export default function Guestbook({ entries, admin = false }: { entries: SignedF
         <ul className="guestbook">
           {list.map(f => (
             <li key={f.id}>
+              {admin && <FishThumb fish={f} />}
               <div>
                 <strong>{f.name}</strong>
                 {f.message && <p>{f.message}</p>}
