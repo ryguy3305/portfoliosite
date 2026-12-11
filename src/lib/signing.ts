@@ -1,5 +1,5 @@
 import { englishDataset, englishRecommendedTransformers, RegExpMatcher } from "obscenity";
-import { MESSAGE_MAX, NAME_MAX, PAINT_COLS, PAINT_ROWS, PALETTE, VARIETIES, type FishDesign } from "@/lib/koi";
+import { NAME_MAX, PAINT_COLS, PAINT_ROWS, PALETTE, VARIETIES, type FishDesign } from "@/lib/koi";
 
 const profanity = new RegExpMatcher({ ...englishDataset.build(), ...englishRecommendedTransformers });
 const PAINT_RE = new RegExp(`^[0-${PALETTE.length - 1}]{${PAINT_ROWS * PAINT_COLS}}$`);
@@ -16,7 +16,6 @@ export function checkSignature(body: Record<string, unknown>): Signature | strin
   // Blank, or just "fish" (people kept naming the fish instead of signing).
   if (!name || name.replace(/[^a-z]/gi, "").toLowerCase() === "fish") return "This is for your name, not your fish’s!";
   if (name.length > NAME_MAX) return `Keep your name to ${NAME_MAX} characters.`;
-  if (message.length > MESSAGE_MAX) return `Keep your message to ${MESSAGE_MAX} characters.`;
   if (LINK_RE.test(name) || LINK_RE.test(message)) return "Links aren’t allowed.";
   if (profanity.hasMatch(name) || profanity.hasMatch(message)) return "Please keep it friendly.";
 

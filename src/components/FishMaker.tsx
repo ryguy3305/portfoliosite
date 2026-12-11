@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CELL, FISH_SIGNED_EVENT, MESSAGE_MAX, NAME_MAX, PALETTE, SEGMENTS, SPACING, VARIETIES, bodyWidth, defaultColors, clamp01, drawCells, lookFor, paintCell, paintFrom, rasterizeFish, type Cell, type Fish, type FishDesign } from "@/lib/koi";
+import { CELL, FISH_SIGNED_EVENT, NAME_MAX, PALETTE, SEGMENTS, SPACING, VARIETIES, bodyWidth, defaultColors, clamp01, drawCells, lookFor, paintCell, paintFrom, rasterizeFish, type Cell, type Fish, type FishDesign } from "@/lib/koi";
 
 // Build a koi for the pond: pick a stock variety, or paint the body cell by cell. A still preview fish
 // (head right, fins flicking) doubles as the paint canvas.
@@ -175,7 +175,7 @@ export default function FishMaker() {
       </label>
       <label className="maker-field">
         <span>A short message <em>(optional)</em></span>
-        <input value={message} onChange={e => setMessage(e.target.value)} maxLength={MESSAGE_MAX} />
+        <input value={message} onChange={e => setMessage(e.target.value)} />
       </label>
       <input className="maker-honeypot" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 

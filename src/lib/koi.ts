@@ -88,7 +88,6 @@ export function paintFrom(d: FishDesign) {
 }
 
 export const NAME_MAX = 24;
-export const MESSAGE_MAX = 80;
 
 // Either a variety (with its seed and colors, one PALETTE digit per variety color) or a paint grid.
 export type FishDesign = { variety: number | null; seed: number | null; colors: string | null; paint: string | null };
