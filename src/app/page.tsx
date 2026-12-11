@@ -45,6 +45,10 @@ export default function Home() {
 
       <section aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
+        <ExpandableEntry title="Turnbook" subtitle="Spaced repetition for Rubik’s Cube algorithms" date="December 2026">
+          <p>Build a deck from the one-look OLL cases you know, save your preferred algorithms, and practice on a physical cube. Rate each solve to schedule your next review.</p>
+          <p><a href="/projects/turnbook/index.html">Open the OLL trainer</a></p>
+        </ExpandableEntry>
         <ExpandableEntry logo="/logos/boxart.webp" title="BoxArt" subtitle="Game review app" date="November 2026–present">
           <p>Built a Letterboxd-style game review app with a 27-endpoint REST API. Cached 1,100+ games in Postgres, cutting lookups from 200–500 ms to under 10 ms.</p>
         </ExpandableEntry>
