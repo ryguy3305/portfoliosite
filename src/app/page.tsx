@@ -8,7 +8,7 @@ export default function Home() {
       <FishToggle className="home-fish-toggle" />
       <header className="intro">
         <h1>Ryan Jackman</h1>
-        <p>I’m studying computer science & engineering at Ohio State, graduating in 2027. I’ve worked as a software engineering intern at Wells Fargo and a computer engineering intern at Vertiv. I love building things and finding solutions to problems.</p>
+        <p>I’m studying computer science & engineering at Ohio State and expect to graduate in May 2027. I’ve interned in software engineering at Wells Fargo and computer engineering at Vertiv. At Vertiv, I built a platform that let 15+ engineers deploy in one click instead of six steps.</p>
         <p>I’m also president of <a href="https://hack.osu.edu/">OHI/O</a> and a TA for Software Startups.</p>
         <p>In my free time, I like going to <Link href="/concerts">concerts</Link>.</p>
         <p>The koi in the background were made by visitors. <Link href="/sign">Sign my site and add a fish to the pond</Link>.</p>
@@ -16,7 +16,7 @@ export default function Home() {
           <a href="mailto:ryguy3305@gmail.com">Email</a>
           <a href="https://github.com/ryguy3305">GitHub</a>
           <a href="https://www.linkedin.com/in/rcjackman/">LinkedIn</a>
-          <a href="/ryan-jackman-resume.pdf">Résumé</a>
+          <a href="/ryanjackmanresume.pdf">Résumé</a>
         </nav>
       </header>
 
@@ -28,8 +28,12 @@ export default function Home() {
         <ExpandableEntry logo="/logos/vertiv.svg" title="Vertiv" subtitle="Computer Engineering Intern · Columbus" date="Summer 2025">
           <ul><li>Built and owned a full-stack developer platform adopted by 15+ engineers.</li><li>Cut environment setup time by 40–60% and replaced a six-step deployment process with a one-click workflow.</li></ul>
         </ExpandableEntry>
-        <ExpandableEntry logo="/logos/ohio-state.svg" title="Ohio State University" subtitle="Teaching Assistant · CSE 5251: Software Startups" date="Aug. 2026–present">
-          <ul><li>Lead sessions for 20–30 students and mentor teams building AI products from idea to MVP.</li><li>Advise teams on scope, architecture, and AI/ML integration.</li><li>Coordinated 14+ guest speakers, including the founder of a $1B+ startup.</li></ul>
+        <ExpandableEntry logo="/logos/ohio-state.svg" title="The Ohio State University" subtitle="Teaching Assistant · Software Startups" date="Aug. 2026–present">
+          <ul>
+            <li>Built and deployed a web app to run the course’s Pitch Day, letting 4 judges score 8 teams’ pitches live.</li>
+            <li>Mentor 20–30 students across 8 startup teams from customer discovery and product-market fit to an MVP.</li>
+            <li>Coordinated 14+ guest speakers for the course, including the founder of a $1B+ startup.</li>
+          </ul>
         </ExpandableEntry>
       </section>
 
@@ -51,6 +55,7 @@ export default function Home() {
         </ExpandableEntry>
         <ExpandableEntry logo="/logos/boxart.webp" title="BoxArt" subtitle="Game review app" date="November 2026–present">
           <p>Built a Letterboxd-style game review app with a 27-endpoint REST API. Cached 1,100+ games in Postgres, cutting lookups from 200–500 ms to under 10 ms.</p>
+          <p>Used transactions and row locking to keep concurrent list edits consistent. Wrote 161 tests against a real Postgres database and set up GitHub Actions to run them on every pull request.</p>
         </ExpandableEntry>
         <ExpandableEntry logo="/logos/riot-games.svg" title="Player Signals" award="2nd place" subtitle="Riot Games hackathon" date="November 2026">
           <p>Built a game simulator for a team AI pipeline that turns player feedback into tested balance patches. Simulates up to 10,000 seeded battles per patch.</p>
