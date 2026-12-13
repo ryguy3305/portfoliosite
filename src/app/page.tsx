@@ -67,7 +67,7 @@ export default function Home() {
         <ExpandableEntry logo="/logos/nationwide.svg" title="SIAM2I Quantathon" award="1st place" subtitle="Nationwide Insurance Quantathon" date="March 2025">
           <p><a href="https://www.youtube.com/watch?v=4dQUfS9YN8w">Watch our Quantathon presentation</a></p>
         </ExpandableEntry>
-        <ExpandableEntry logo="/logos/purdue.svg" title="EyeDentify" date="February 2025" award="Challenge winner" subtitle="Boilermake XII, Roboflow track">
+        <ExpandableEntry logo="/logos/purdue.svg" title="EyeDentify" date="February 2025" award="1st place" subtitle="Boilermake XII, Roboflow track">
           <p>Built a computer-vision app that detects signs of eye strain from a live webcam, with blink detection and break reminders.</p>
           <p><a href="https://devpost.com/software/eyedentify-3leky5">View the Devpost project</a></p>
         </ExpandableEntry>
