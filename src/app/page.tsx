@@ -9,7 +9,7 @@ export default function Home() {
       <header className="intro">
         <h1>Ryan Jackman</h1>
         <p>I’m studying computer science & engineering at Ohio State and expect to graduate in May 2027. I’ve interned in software engineering at Wells Fargo and computer engineering at Vertiv. At Vertiv, I built a platform that let 15+ engineers deploy in one click instead of six steps.</p>
-        <p>I’m also president of <Link href="/ohio">OHI/O</Link> and a TA for Software Startups.</p>
+        <p>I’m also president of <Link href="/ohio">OHI/O</Link> (OSU’s Hackathon Program) and a TA for Software Startups.</p>
         <p>In my free time, I like going to <Link href="/concerts">concerts</Link>.</p>
         <p>The koi in the background were made by visitors. <Link href="/sign">Sign my site and add a fish to the pond</Link>.</p>
         <nav aria-label="Contact and profiles">
