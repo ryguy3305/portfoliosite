@@ -39,7 +39,7 @@ export default function Home() {
 
       <section aria-labelledby="leadership-title">
         <h2 id="leadership-title">Leadership</h2>
-        <ExpandableEntry logo="/logos/hack-ohio.svg" title="OHI/O" subtitle="President" date="Aug. 2024–present">
+        <ExpandableEntry logo="/logos/hack-ohio.svg" title="OHI/O (OSU’s Hackathon Program)" subtitle="President" date="Aug. 2024–present">
           <ul><li>Lead a 20+ member executive board running a year-round hackathon program for 800+ participants.</li><li>Led HackOHI/O 2026: 1,085 registrants from 57 schools, 16 sponsors, and a $100K+ budget.</li><li>Led <a href="https://hack.osu.edu/make/2026">MakeOHI/O 2026</a>: 475 registrants, 54 projects, and 22 mentors.</li><li>Created OHI/O’s first game jam.</li></ul>
         </ExpandableEntry>
         <ExpandableEntry logo="/logos/ohio-state.svg" title="CSE Peer Mentors" subtitle="Vice President · Ohio State College of Engineering" date="Previous">
