@@ -198,3 +198,28 @@ button:focus-visible, .maker-field input:focus-visible { outline: 2px solid var(
 .maker-colors > span:first-child { color: var(--muted); font-size: 13px; margin-right: 4px; }
 .maker-options .swatch.slot { width: 32px; height: 32px; border-radius: 8px; }
 .maker-divider { width: 1px; height: 22px; margin: 0 6px; background: #2f3136; }
+
+.ohio-list { list-style: none; margin: 52px 0 0; padding: 0; display: grid; gap: 64px; }
+.ohio-photo { position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; padding: 18px 20px; border: 1px solid #2a2b2e; border-radius: 8px; overflow: hidden; background: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.2px) 0 0 / 9px 9px, radial-gradient(120% 90% at 85% 10%, hsl(var(--hue) 55% 42% / .55), transparent 60%), radial-gradient(90% 80% at 10% 100%, hsl(calc(var(--hue) + 40) 50% 30% / .45), transparent 65%), #131417; }
+.ohio-photo span { font: 500 clamp(28px, 7vw, 48px)/1 var(--font-serif), serif; letter-spacing: -.03em; color: rgba(255, 255, 255, .16); text-shadow: none; }
+.ohio-eyebrow { display: flex; gap: 12px; margin-top: 20px; color: var(--muted); font-size: 13px; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.ohio-eyebrow span { color: #5d5f64; }
+.ohio-item h2 { margin: 4px 0 8px; font: 500 28px/1.2 var(--font-serif), serif; letter-spacing: -.02em; }
+.ohio-description { color: var(--muted); font-size: 15px; line-height: 1.7; }
+.ohio-description p + p { margin-top: 12px; }
+.ohio-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ohio-stats li { padding: 3px 11px; border: 1px solid #2f3136; border-radius: 999px; background: rgba(11, 12, 14, .7); font-size: 13px; font-variant-numeric: tabular-nums; text-shadow: none; }
+.ohio-link { margin-top: 14px; font-size: 14px; }
+.ohio-next { margin-top: 72px; padding: 26px 28px 28px; border: 1px dashed #34363b; border-radius: 8px; background: radial-gradient(80% 120% at 100% 0%, rgba(143, 180, 255, .08), transparent 60%), rgba(11, 12, 14, .6); }
+.ohio-next .ohio-eyebrow { margin-top: 0; color: var(--link); }
+.ohio-next h2 { margin: 4px 0 8px; font: 500 28px/1.2 var(--font-serif), serif; letter-spacing: -.02em; }
+@media (max-width: 520px) {
+  .ohio-list { margin-top: 40px; gap: 52px; }
+  .ohio-item h2, .ohio-next h2 { font-size: 24px; }
+  .ohio-next { margin-top: 60px; padding: 22px 20px 24px; }
+}
+.construction { margin-bottom: 48px; padding: 14px; border-radius: 10px; background: repeating-linear-gradient(-45deg, #f5c518 0 22px, #111 22px 44px); text-shadow: none; }
+.construction > * { background: #0b0c0e; }
+.construction-title { padding: 26px 20px 6px; border-radius: 6px 6px 0 0; color: #f5c518; font: 800 clamp(32px, 8vw, 64px)/1 var(--font-sans, system-ui), sans-serif; letter-spacing: -.02em; text-transform: uppercase; text-align: center; }
+.construction-title + p { padding: 10px 20px 26px; border-radius: 0 0 6px 6px; color: var(--ink); font-size: 17px; text-align: center; }
+@media (max-width: 520px) { .construction { margin-bottom: 36px; padding: 10px; } }
