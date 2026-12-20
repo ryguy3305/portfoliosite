@@ -86,9 +86,12 @@ export const interests: { id: "concerts" | "cubes" | "games" | "cards" | "albums
     text: "League, Valorant, Pokémon, and Kirby. I’m also building BoxArt, a place to review the games you play.",
     goto: { route: "projects/boxart", label: "about BoxArt" },
   },
-  { id: "cards", name: "trading cards", picture: "A fanned hand of cards drawn in dots", text: "I’m into trading cards, too." },
   {
-    id: "albums", name: "albums", picture: "Four album covers drawn in dots",
+    id: "cards", name: "trading cards", picture: "My Pokémon cards drawn in dots",
+    text: "I’m into trading cards, too, mostly Pokémon. Here are my ten most valuable from childhood, and from recently, at PriceCharting’s December 2026 prices.",
+  },
+  {
+    id: "albums", name: "music", picture: "Four album covers drawn in dots",
     text: "Four favorites: SMILE! :D by Porter Robinson, Y’all by glaive, SISTER by Frost Children, and HALO by Tiffany Day.",
   },
 ];
