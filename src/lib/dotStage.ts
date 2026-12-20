@@ -1,17 +1,18 @@
 import { cities, shows } from "@/components/ConcertMap";
+import { cards } from "@/data/cards";
 
 // Rearranges the landscape's own dots into other scenes and back. Every dot keeps its size; only its place and color change.
 // Grid numbers match dotScene.ts: dots are 3.4 photo pixels apart on a 1959 by 1306 photo.
 // Photos: mountains.webp is by Sam Ferrara (unsplash.com/photos/1527pjeb6jg, Unsplash License); galaxy.webp is NGC 1232 by ESO
 // (eso.org/public/images/eso9845d, CC BY 4.0, credited on the page). The experience photos are from Wikimedia Commons, credited there too.
-// The cube and cards are drawn for this site.
+// The cube is drawn for this site; the trading cards are official scans (src/data/cards.ts).
 export const DIM = 0.5; // the landscape's opacity behind the bio (.start-art canvas in globals.css)
 
 export type ExperienceScene = "stagecoach" | "servers" | "orton" | "columbus" | "campfire";
-export type Scene = ExperienceScene | "mountains" | "galaxy" | `concerts/${string}` | "cubes" | "games" | "cards" | "albums";
+export type Scene = ExperienceScene | "mountains" | "galaxy" | `concerts/${string}` | `cards/${string}` | "cubes" | "games" | "albums";
 
 const PICTURES = {
-  cubes: "cube.png", games: "games.png", cards: "cards.png", albums: "albums.webp",
+  cubes: "cube.png", games: "games.png", albums: "albums.webp",
 };
 // The spot in each experience photo, across and down, that stays in view however it's cropped.
 const FOCUS: Record<ExperienceScene, [number, number]> = {
@@ -331,14 +332,14 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
     }
 
     // A concert without photos gets the map of every city instead.
-    const photos = shows.find(show => scene === `concerts/${show.id}`)?.photos ?? [], map = scene.startsWith("concerts/") && !photos.length;
+    const photos = shows.find(show => scene === `concerts/${show.id}`)?.photos ?? cards.filter(card => scene === `cards/${card.id}`), map = scene.startsWith("concerts/") && !photos.length;
     const src = `/scenes/${map ? "map.png" : PICTURES[scene as keyof typeof PICTURES]}`;
     const img = await (photos.length ? photoRow(photos) : load(src));
     const room = W >= 860
       ? { x: W * 0.69, y: H * 0.55, w: W * 0.52, h: H * 0.7 }
       : { x: W / 2, y: H * 0.79, w: W - 48, h: H * 0.36 };
-    // Concerts leave space below for a caption, and their pictures stand on it.
-    const concert = scene.startsWith("concerts/"), floor = H - 120;
+    // Concerts and cards leave space below for a caption, and their pictures stand on it.
+    const concert = scene.startsWith("concerts/") || scene.startsWith("cards/"), floor = H - 120;
     if (concert) {
       const wide = W >= 860 || (W >= 600 && H <= 500);
       Object.assign(room, { x: wide ? W * 0.69 : W / 2, w: wide ? W * 0.52 : W - 48, h: wide ? Math.min(H * 0.62, floor - H * 0.05 - 60) : H * 0.36 });

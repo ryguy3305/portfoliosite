@@ -2,6 +2,7 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { formatDate, ranked } from "@/components/ConcertMap";
+import { cards, piles } from "@/data/cards";
 import { experience, interests, projects } from "@/data/sections";
 import { createDotStage, type Scene } from "@/lib/dotStage";
 
@@ -19,10 +20,20 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
   const entry = section === "projects" ? projects.find(e => e.id === item) : job;
   const nextJob = job && experience[(experience.indexOf(job) + 1) % experience.length];
   const interest = interestFor(item);
-  const browsing = section === "interests" && interest.id === "concerts" && !leaving;
+  // Concerts and cards are browsed one at a time, with a caption and a dot for each below.
+  const onCards = interest.id === "cards";
+  const browsing = section === "interests" && (interest.id === "concerts" || onCards) && !leaving;
   const [showIndex, setShowIndex] = useState(0);
-  const show = ranked[showIndex], photos = browsing ? show.photos : [];
-  const scene: Scene = section === "experience" ? job?.scene ?? "mountains" : section === "projects" ? "galaxy" : interest.id === "concerts" ? `concerts/${show.id}` : interest.id;
+  const [pile, setPile] = useState<(typeof piles)[number]>("childhood");
+  const [cardIndex, setCardIndex] = useState(0);
+  const pileCards = cards.filter(c => c.pile === pile);
+  const show = ranked[showIndex], card = pileCards[cardIndex];
+  const photos = !browsing ? [] : onCards ? [card] : show.photos;
+  const scene: Scene = section === "experience" ? job?.scene ?? "mountains" : section === "projects" ? "galaxy" : interest.id === "concerts" ? `concerts/${show.id}` : interest.id === "cards" ? `cards/${card.id}` : interest.id;
+  const browser = onCards
+    ? { label: "Cards", index: cardIndex, setIndex: setCardIndex, items: pileCards.map(c => ({ id: c.id, title: c.name, label: c.name, detail: `${c.set}, $${c.value.toFixed(2)}` })) }
+    : { label: "Concerts", index: showIndex, setIndex: setShowIndex, items: ranked.map(s => ({ id: s.id, title: s.artist, detail: `${formatDate(s.date)}${s.tentative ? " (date to confirm)" : ""}, ${s.venue}, ${s.city}`, label: `${s.artist}, ${formatDate(s.date)}` })) };
+  const shown = browser.items[browser.index];
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const markersRef = useRef<HTMLDivElement>(null);
@@ -87,13 +98,13 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
   // Keeps keyboard and screen reader users with the text that just changed.
   useEffect(() => { if (section !== "interests" && !leaving) textRef.current?.focus({ preventScroll: true }); }, [section, item, leaving]);
 
-  const browse = (step: -1 | 1) => setShowIndex(i => (i + step + ranked.length) % ranked.length);
+  const browse = (step: -1 | 1) => browser.setIndex(i => (i + step + browser.items.length) % browser.items.length);
   useEffect(() => {
     if (!browsing) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "ArrowLeft") browse(-1); if (e.key === "ArrowRight") browse(1); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [browsing]);
+  }, [browsing, onCards]);
 
   // Dragging moves the window; a click or tap goes to the next show.
   const pressedAt = useRef([0, 0]);
@@ -109,7 +120,7 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
 
   return (
     <div className={`section section-${job ? "job" : section}`}>
-      <canvas ref={canvasRef} role="img" aria-label={section === "experience" ? job?.picture ?? "Dotted mountains above the clouds at dawn" : section === "projects" ? "A dotted galaxy, turning slowly" : photos.length ? `My photos from ${show.artist} at ${show.venue}, drawn in dots` : interest.picture} />
+      <canvas ref={canvasRef} role="img" aria-label={section === "experience" ? job?.picture ?? "Dotted mountains above the clouds at dawn" : section === "projects" ? "A dotted galaxy, turning slowly" : !photos.length ? interest.picture : onCards ? `${shown.title}, drawn in dots` : `My photos from ${show.artist} at ${show.venue}, drawn in dots`} />
       {/* Shortcuts for pointers; the list has the same entries for keyboards and screen readers. */}
       <div key={scene} ref={markersRef} className="section-markers" aria-hidden="true" style={{ visibility: "hidden" }}>
         {(scene === "mountains" || scene === "galaxy") && !leaving && entries.map(p => (
@@ -136,7 +147,9 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
               </div>
               <div key={interest.id} className="section-story" aria-live="polite">
                 <p className="section-words">{interest.text}</p>
-                <p className="section-links">{interest.links}{interest.goto && <button type="button" onClick={() => onOpen(interest.goto!.route)}>{interest.goto.label}</button>}<button type="button" onClick={onBack}>back</button></p>
+                <p className="section-links">
+                  {onCards && piles.map(p => <button key={p} type="button" aria-pressed={p === pile} onClick={() => { setPile(p); setCardIndex(0); }}>{p}</button>)}
+                  {interest.links}{interest.goto && <button type="button" onClick={() => onOpen(interest.goto!.route)}>{interest.goto.label}</button>}<button type="button" onClick={onBack}>back</button></p>
               </div>
             </>
           ) : entry ? (
@@ -173,12 +186,12 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
       )}
       {browsing && (
         <div className="show-caption">
-          <div key={show.id} aria-live="polite">
-            <h2>{show.artist}</h2>
-            <p className="section-role">{formatDate(show.date)}{show.tentative && " (date to confirm)"}, {show.venue}, {show.city}</p>
+          <div key={shown.id} aria-live="polite">
+            <h2>{shown.title}</h2>
+            <p className="section-role">{shown.detail}</p>
           </div>
-          <div className="show-dots" role="group" aria-label="Concerts">
-            {ranked.map((s, i) => <button key={s.id} type="button" aria-label={`${s.artist}, ${formatDate(s.date)}`} aria-pressed={i === showIndex} onClick={() => setShowIndex(i)} />)}
+          <div className="show-dots" role="group" aria-label={browser.label}>
+            {browser.items.map((x, i) => <button key={x.id} type="button" aria-label={x.label} aria-pressed={i === browser.index} onClick={() => browser.setIndex(i)} />)}
           </div>
         </div>
       )}
