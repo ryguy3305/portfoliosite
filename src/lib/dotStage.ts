@@ -185,7 +185,7 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
 
   const galaxy = () => W >= 860
     ? { x: W * 0.67, y: H * 0.56, r: Math.min(W * 0.37, H * 0.72) }
-    : { x: W * 0.5, y: H * 0.78, r: Math.min(W * 0.62, H * 0.32) };
+    : H > 680 ? { x: W * 0.5, y: H * 0.78, r: Math.min(W * 0.62, H * 0.32) } : { x: W * 0.5, y: H * 0.83, r: H * 0.26 }; // short phones
 
   // The galaxy's disk on screen: turned, flattened, then leaned over. Other scenes are already in screen pixels.
   const view = (scene: Scene): { center: [number, number]; disk: [number, number, number, number] } => {
@@ -216,7 +216,7 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
     if (scene === "mountains") {
       const img = await load("/scenes/mountains.webp");
       // The peaks sit just past the middle, under the text; the sky's top edge continues above the photo.
-      const h = Math.max(rows * (W >= 860 ? 0.86 : 0.66), cols / 1.5), w = h * 1.5, top = Math.round(rows * (W >= 860 ? 0.56 : 0.64) - h * 0.36);
+      const h = Math.max(rows * (W >= 860 ? 0.86 : 0.66), cols / 1.5), w = h * 1.5, top = Math.round(rows * (W >= 860 ? 0.56 : H > 680 ? 0.64 : 0.72) - h * 0.36);
       const data = pixelsOf(img, cols, rows, (cols - w) * (W >= 860 ? 0.5 : 0.28), top, w, h, ctx => {
         if (top > 0) ctx.drawImage(ctx.canvas, 0, top + 1, cols, 2, 0, 0, cols, top + 1);
       });
