@@ -21,11 +21,11 @@ const JELLY_COLORS: RGB[] = [[255, 110, 200], [170, 120, 255], [90, 220, 255], [
 const JELLY_GLYPHS = "*+=:";
 
 const modeFor = (path: string): Mode => (path.startsWith("/concerts") ? "jelly" : "koi");
-const creatureCount = (W: number, H: number) => Math.round(Math.min(16, Math.max(6, (W * H) / 90000)));
+export const creatureCount = (W: number, H: number) => Math.round(Math.min(16, Math.max(6, (W * H) / 90000)));
 
 // fromEdge: start just off-screen and swim inward (used when koi return after fireworks).
 // signed: the visitor-made fish to draw; without one it's one of the stock varieties.
-function makeFish(W: number, H: number, i: number, fromEdge = false, signed?: SignedFish): Fish {
+export function makeFish(W: number, H: number, i: number, fromEdge = false, signed?: SignedFish): Fish {
   const scale = 0.85 + Math.random() * 0.5;
   let x = Math.random() * W, y = Math.random() * H;
   if (fromEdge) {

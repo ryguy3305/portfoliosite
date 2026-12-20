@@ -1,10 +1,12 @@
 import Link from "next/link";
 import ExpandableEntry from "@/components/ExpandableEntry";
 import FishToggle from "@/components/FishToggle";
+import StartPage from "@/components/StartPage";
 
 export default function Home() {
   return (
     <main className="portfolio">
+      <StartPage />
       <FishToggle className="home-fish-toggle" />
       <header className="intro">
         <h1>Ryan Jackman</h1>
