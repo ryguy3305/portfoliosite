@@ -1,14 +1,22 @@
-import { cities } from "@/components/ConcertMap";
+import { cities, shows } from "@/components/ConcertMap";
 
 // Rearranges the landscape's own dots into other scenes and back. Every dot keeps its size; only its place and color change.
-// Grid numbers match dotScene.ts: dots are 3.4 photo pixels apart on a 2352 by 1568 photo.
+// Grid numbers match dotScene.ts: dots are 3.4 photo pixels apart on a 1959 by 1306 photo.
 // Photos: mountains.webp is by Sam Ferrara (unsplash.com/photos/1527pjeb6jg, Unsplash License); galaxy.webp is NGC 1232 by ESO
-// (eso.org/public/images/eso9845d, CC BY 4.0, credited on the page). The cube and cards are drawn for this site.
+// (eso.org/public/images/eso9845d, CC BY 4.0, credited on the page). The experience photos are from Wikimedia Commons, credited there too.
+// The cube and cards are drawn for this site.
 export const DIM = 0.5; // the landscape's opacity behind the bio (.start-art canvas in globals.css)
 
-export type Scene = "mountains" | "galaxy" | "concerts" | "cubes" | "games" | "cards" | "albums";
+export type ExperienceScene = "stagecoach" | "servers" | "orton" | "columbus" | "campfire";
+export type Scene = ExperienceScene | "mountains" | "galaxy" | `concerts/${string}` | "cubes" | "games" | "cards" | "albums";
 
-const PICTURES: Partial<Record<Scene, string>> = { concerts: "map.png", cubes: "cube.png", games: "games.png", cards: "cards.png", albums: "albums.webp" };
+const PICTURES = {
+  cubes: "cube.png", games: "games.png", cards: "cards.png", albums: "albums.webp",
+};
+// The spot in each experience photo, across and down, that stays in view however it's cropped.
+const FOCUS: Record<ExperienceScene, [number, number]> = {
+  stagecoach: [0.49, 0.7], servers: [0.66, 0.5], orton: [0.5, 0.5], columbus: [0.66, 0.5], campfire: [0.5, 0.5],
+};
 const SPREAD = 0.9; // how far apart the first and last dots set off, relative to one dot's trip
 
 // A dot goes from a to b. The galaxy's b is a spot on its disk, which disk turns and tilts around center.
@@ -49,7 +57,7 @@ uniform vec4 grid; // first dot's center and the gap, in photo widths and height
 out vec4 outColor;
 void main() { outColor = vec4(textureLod(photo, grid.xy + floor(gl_FragCoord.xy) * grid.zw, 1.8).rgb, 1); }`;
 
-type Spots = { xy: Float32Array; color: Uint8Array };
+type Spots = { xy: Float32Array; color: Uint8Array; photos?: [number, number, number, number] }; // photos: left, top, width and height on screen
 type Trip = { from: Spots; to: Spots; scene: Scene; lift: number; swirl: number; pivot: [number, number]; seconds: number };
 
 // Bitmaps are decoded off the main thread; an <img> would be decoded again when drawn, stalling the page.
@@ -100,13 +108,23 @@ const pixelsOf = (img: CanvasImageSource, w: number, h: number, x = 0, y = 0, dw
   return ctx.getImageData(0, 0, w, h).data;
 };
 
+// A concert's photos stand in a row at one height.
+const photoRow = async (photos: { src: string; width: number; height: number }[]) => {
+  const bitmaps = await Promise.all(photos.map(p => load(p.src))), height = 900, gap = 20;
+  const widths = photos.map(p => (height * p.width) / p.height), row = document.createElement("canvas");
+  row.width = widths.reduce((sum, w) => sum + w + gap, -gap); row.height = height;
+  let x = 0;
+  bitmaps.forEach((bitmap, i) => { row.getContext("2d")!.drawImage(bitmap, x, 0, widths[i], height); x += widths[i] + gap; });
+  return row;
+};
+
 // Where project i's star sits on the galaxy's disk, as a share of its radius.
-export const starSpot = (i: number, count: number) => {
+const starSpot = (i: number, count: number) => {
   const angle = i * 2.4 + 0.5, r = 0.5 + 0.3 * (i / Math.max(1, count - 1));
   return [Math.cos(angle) * r, Math.sin(angle) * r] as const;
 };
 
-export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement, onFrame: (place: (x: number, y: number) => [number, number], shown: number, scene: Scene) => void) {
+export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement, onFrame: (place: (index: number, count: number) => [number, number], shown: number, scene: Scene) => void) {
   const gl = canvas.getContext("webgl2");
   if (!gl) return null;
   const photo = await load("/start/tree.webp");
@@ -142,7 +160,7 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
   const layout = () => {
     W = window.innerWidth; H = window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const box = art.getBoundingClientRect(), px = box.width / 2352;
+    const box = art.getBoundingClientRect(), px = box.width / 1959;
     pitch = 3.4 * px;
     const left = Math.round(box.left * dpr) / dpr, top = Math.round(box.top * dpr) / dpr;
     ox = left - 3 * px; oy = top - 1.4 * px;
@@ -167,7 +185,7 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
 
-    const rand = random(7), xy = new Float32Array(n * 2), treeX = box.left + box.width * 0.506, treeY = box.top + box.height * 0.4145, far = Math.hypot(W, H);
+    const rand = random(7), xy = new Float32Array(n * 2), treeX = box.left + box.width * 0.501, treeY = box.top + box.height * 0.595, far = Math.hypot(W, H);
     rnd = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) {
       xy[i * 2] = ox + ((i % cols) + 0.5) * pitch;
@@ -182,6 +200,26 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
     gl.uniform2f(uniform.screen, W, H);
     gl.uniform1f(uniform.size, 1.2 * pitch * dpr);
     gl.uniform1f(uniform.pixel, Math.min(0.2, 0.6 / (pitch * dpr)));
+  };
+
+  // Frame the same landmarks for the photo and its flags. Portrait crops trade
+  // the distant right-hand range for two closer ridges on the main massif.
+  const mountains = () => {
+    const fullWidth = Math.max(rows * (W >= 860 ? 0.86 : 0.66) * 1.5, cols);
+    const cropped = fullWidth > cols * 1.1 || W < 600;
+    const w = cropped ? Math.min(cols * 1.78, Math.max(fullWidth, 660 / pitch)) : fullWidth;
+    const horizon = W >= 860 ? 0.56 : H > 680 ? 0.64 : 0.72;
+    const h = Math.min(rows * 1.5, Math.max(w / 1.5, rows * (1 - horizon) / 0.64));
+    const left = cropped ? -Math.min(cols * 0.07, (w - cols) * 0.3) : (cols - w) / 2;
+    // Reserve sky for the list, even on shallow landscape screens.
+    const clearance = Math.min(H * 0.74, (H <= 680 ? 298 : 350) + H * 0.05);
+    const desiredTop = Math.max(rows * horizon - h * 0.36, (clearance - oy) / pitch - h * 139 / 500);
+    const top = Math.round(Math.min(desiredTop, (H - 40 - oy) / pitch - h * 221 / 500));
+    // Coordinates on a 750 × 500 copy of mountains.webp, in experience order.
+    const peaks = cropped
+      ? [[177, 139], [71, 164], [287, 201], [344, 186], [410, 221]]
+      : [[177, 139], [71, 164], [344, 186], [598, 210], [688, 219]];
+    return { left, top, w, h, peaks };
   };
 
   const galaxy = () => W >= 860
@@ -216,9 +254,8 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
   const build = async (scene: Scene, from: () => Spots): Promise<Spots> => {
     if (scene === "mountains") {
       const img = await load("/scenes/mountains.webp");
-      // The peaks sit just past the middle, under the text; the sky's top edge continues above the photo.
-      const h = Math.max(rows * (W >= 860 ? 0.86 : 0.66), cols / 1.5), w = h * 1.5, top = Math.round(rows * (W >= 860 ? 0.56 : H > 680 ? 0.64 : 0.72) - h * 0.36);
-      const data = pixelsOf(img, cols, rows, (cols - w) * (W >= 860 ? 0.5 : 0.28), top, w, h, ctx => {
+      const { left, top, w, h } = mountains();
+      const data = pixelsOf(img, cols, rows, left, top, w, h, ctx => {
         if (top > 0) ctx.drawImage(ctx.canvas, 0, top + 1, cols, 2, 0, 0, cols, top + 1);
       });
       const xy = new Float32Array(n * 2), color = new Uint8Array(n * 4), rand = random(5);
@@ -228,7 +265,7 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
         for (let r = 0; r < rows; r++) {
           const i = r * cols + c, spot = slots[r] * cols + c;
           xy[i * 2] = home.xy[spot * 2]; xy[i * 2 + 1] = home.xy[spot * 2 + 1];
-          const strength = 0.34 + 0.5 * Math.min(1, Math.max(0, (slots[r] / rows - 0.2) / 0.35));
+          const strength = 0.34 + 0.5 * Math.min(1, Math.max(0, (slots[r] - top - h * 0.1) / (h * 0.26)));
           for (let k = 0; k < 3; k++) color[i * 4 + k] = data[spot * 4 + k] * strength;
           color[i * 4 + 3] = 255 * strength;
         }
@@ -272,15 +309,47 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
       return to;
     }
 
-    const img = await load(`/scenes/${PICTURES[scene]}`);
-    const room = W >= 860 ? { x: W * 0.69, y: H * 0.55, w: W * 0.52, h: H * 0.7 } : { x: W / 2, y: H * 0.79, w: W - 48, h: H * 0.36 };
+    // An experience's photo fills the side of the screen away from the text and comes apart into loose dots toward it.
+    if (scene in FOCUS) {
+      const img = await load(`/scenes/${scene}.webp`), [fx, fy] = FOCUS[scene as ExperienceScene], rand = random(13);
+      const beside = W >= 860 || (W >= 600 && H <= 500), x0 = beside ? Math.round((W >= 860 ? Math.max(W * 0.05, W / 2 - 620) + 350 : W * 0.4) / pitch) : 0, // where .section-text ends
+        y0 = beside ? 0 : Math.round(rows * 0.52);
+      const scale = Math.max((cols - x0) / img.width, (rows - y0) / img.height), w = img.width * scale, h = img.height * scale;
+      const at = (from: number, to: number, size: number, focus: number) => Math.round(Math.min(from, Math.max(to - size, (from + to) / 2 - size * focus)));
+      const data = pixelsOf(img, cols, rows, at(x0, cols, w, beside ? fx - 0.06 : fx), at(y0, rows, h, fy), w, h);
+      const ease = (v: number) => { const c = Math.min(1, Math.max(0, v)); return c * c * (3 - 2 * c); };
+      const spots: number[] = [], colors: number[] = [];
+      for (let i = 0; i < n; i++) {
+        const c = i % cols, r = Math.floor(i / cols);
+        const near = beside ? ease((c - x0) / (cols * 0.2)) : ease((r - y0) / (rows * 0.14));
+        if (near < rand() * 0.8) continue;
+        const alpha = (0.3 + 0.7 * near) * (beside ? 0.3 + 0.7 * ease(r / (rows * 0.24)) : 1); // darker behind the name
+        spots.push(home.xy[i * 2], home.xy[i * 2 + 1]);
+        colors.push(data[i * 4] * alpha, data[i * 4 + 1] * alpha, data[i * 4 + 2] * alpha, 255 * alpha);
+      }
+      return assign(from(), spots, colors);
+    }
+
+    // A concert without photos gets the map of every city instead.
+    const photos = shows.find(show => scene === `concerts/${show.id}`)?.photos ?? [], map = scene.startsWith("concerts/") && !photos.length;
+    const src = `/scenes/${map ? "map.png" : PICTURES[scene as keyof typeof PICTURES]}`;
+    const img = await (photos.length ? photoRow(photos) : load(src));
+    const room = W >= 860
+      ? { x: W * 0.69, y: H * 0.55, w: W * 0.52, h: H * 0.7 }
+      : { x: W / 2, y: H * 0.79, w: W - 48, h: H * 0.36 };
+    // Concerts leave space below for a caption, and their pictures stand on it.
+    const concert = scene.startsWith("concerts/"), floor = H - 120;
+    if (concert) {
+      const wide = W >= 860 || (W >= 600 && H <= 500);
+      Object.assign(room, { x: wide ? W * 0.69 : W / 2, w: wide ? W * 0.52 : W - 48, h: wide ? Math.min(H * 0.62, floor - H * 0.05 - 60) : H * 0.36 });
+    }
     const fit = Math.min(room.w / img.width, room.h / img.height, scene === "games" ? Infinity : 640 / Math.max(img.width * 0.8, img.height));
     // The dotted characters look right only when every one of their dots is whole, or doubled.
     const scale = scene === "games" ? Math.max(Math.min(1, fit / pitch), Math.floor(fit / pitch)) : fit / pitch;
     const w = img.width * scale, h = img.height * scale;
-    const x = Math.round((room.x - ox) / pitch - w / 2), y = Math.round((room.y - oy) / pitch - h / 2);
+    const x = Math.round((room.x - ox) / pitch - w / 2), y = Math.round(concert ? (floor - oy) / pitch - h : (room.y - oy) / pitch - h / 2);
     const data = pixelsOf(img, cols, rows, x, y, w, h, ctx => {
-      if (scene !== "concerts") return;
+      if (!map) return;
       for (const city of cities) {
         ctx.fillStyle = "#ef7d92";
         ctx.beginPath();
@@ -294,7 +363,9 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
       spots.push(home.xy[i * 2], home.xy[i * 2 + 1]);
       colors.push(data[i * 4] * alpha, data[i * 4 + 1] * alpha, data[i * 4 + 2] * alpha, data[i * 4 + 3]);
     }
-    return assign(from(), spots, colors);
+    const to = assign(from(), spots, colors);
+    if (photos.length) to.photos = [ox + x * pitch, oy + y * pitch, w * pitch, h * pitch];
+    return to;
   };
 
   // Where every dot is right now. The math matches the vertex shader.
@@ -319,7 +390,22 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
     gl.uniformMatrix2fv(uniform.disk, false, disk);
     gl.uniform1f(uniform.t, t);
     gl.drawArrays(gl.POINTS, 0, n);
-    if (trip) onFrame((x, y) => [center[0] + disk[0] * x + disk[2] * y, center[1] + disk[1] * x + disk[3] * y], t, trip.scene);
+    if (trip?.scene === "mountains") {
+      const { left, top, w, h, peaks } = mountains();
+      onFrame((i, count) => {
+        const [x, y] = peaks[i] ?? [750 * (i + 1) / (count + 1), 240];
+        return [ox + (left + w * x / 750) * pitch, oy + (top + h * y / 500) * pitch];
+      }, t, trip.scene);
+    } else if (trip?.to.photos) {
+      // The photos' corners, for the window onto the real ones.
+      const [left, top, width, height] = trip.to.photos;
+      onFrame(i => [left + i * width, top + i * height], t, trip.scene);
+    } else if (trip) {
+      onFrame((i, count) => {
+        const [x, y] = starSpot(i, count);
+        return [center[0] + disk[0] * x + disk[2] * y, center[1] + disk[1] * x + disk[3] * y];
+      }, t, trip.scene);
+    }
   };
 
   const start = (next: Trip, at: number, direction: number) => {

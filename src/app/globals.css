@@ -120,28 +120,6 @@ h3 { font-size: 15px; font-weight: 500; }
 
 .concert-home { position: absolute; top: 36px; left: 28px; font-size: 14px; }
 @media (max-width: 520px) { .concert-home { top: 14px; left: 24px; } }
-.spotlight { margin-top: 36px; }
-.spotlight-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
-.spotlight-copy p { color: var(--muted); font-size: 14px; }
-.spotlight-copy h2 { margin: 2px 0 2px; font: 400 clamp(26px,5vw,34px)/1.15 var(--font-serif),serif; }
-.spotlight-nav { display: flex; align-items: center; gap: 4px; margin: 0 0 2px; flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.spotlight-nav button { padding: 4px 10px; border: 0; background: none; color: var(--ink); font-size: 20px; cursor: pointer; }
-.spotlight-nav button:hover:not(:disabled) { color: #fff; }
-.spotlight-nav button:disabled { opacity: .25; cursor: default; }
-.spotlight-nav button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.spotlight-photos { --height: clamp(240px, calc(100svh - 300px), 480px); display: flex; gap: 6px; margin-top: 18px; max-width: calc(var(--height) * var(--row) + 6px * var(--gaps)); }
-.spotlight-photos img { display: block; flex-basis: 0; min-width: 0; height: auto; }
-.spotlight-empty { color: var(--muted); font-size: 14px; }
-@media (prefers-reduced-motion: no-preference) {
-  .spotlight-copy,.spotlight-photos { animation: spotlight-in 320ms ease both; }
-  [data-direction="back"] { --from: -18px; }
-  @keyframes spotlight-in { from { opacity: 0; translate: var(--from, 18px) 0; } }
-}
-@media (max-width: 520px) {
-  .spotlight-photos { --height: clamp(220px, calc(100svh - 280px), 360px); }
-  .spotlight-head { flex-direction: column-reverse; align-items: flex-start; gap: 10px; }
-  .spotlight-nav { margin-left: -10px; }
-}
 .concert-map { background: #16171a; overflow: hidden; border-radius: inherit; }
 .concert-map svg { display: block; width: 100%; }
 @media (prefers-reduced-motion: no-preference) {
@@ -218,18 +196,18 @@ button:focus-visible, .maker-field input:focus-visible { outline: 2px solid var(
 
 /* Start page. The photo is --w by --h and covers the screen, with its tree (50.6% across, 41% down) centered a little
    above the middle. --x, --y and --half are the window's center and half its size; it rests on the tree until the pointer moves. */
-.start { --h: max(120dvh, 80vw); --w: calc(1.5 * var(--h)); position: fixed; inset: 0; z-index: 3; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; outline: none; background: #0b0c0e; color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
+.start { --h: round(up, max(100dvh, 66.67vw), 2px); --w: calc(1.5 * var(--h)); --top: round(clamp(100dvh - var(--h), 47dvh - .595 * var(--h), 0px), 1px); position: fixed; inset: 0; z-index: 3; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; outline: none; background: #0b0c0e; color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
 .start::backdrop { background: none; }
 .start-opening .start-art canvas { visibility: hidden; }
-.start-art { position: absolute; left: calc(50vw - .506 * var(--w)); top: calc(42dvh - .41 * var(--h)); width: var(--w); height: var(--h); }
+.start-art { position: absolute; left: calc(50vw - .5 * var(--w)); top: var(--top); width: var(--w); height: var(--h); }
 .start-art img, .start-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.start-window { --half: calc(.055 * var(--w)); --x: 46%; --y: 39%; position: absolute; inset: 0; transition: opacity .6s; clip-path: polygon(calc(var(--x) - var(--half)) calc(var(--y) - var(--half)), calc(var(--x) + var(--half)) calc(var(--y) - var(--half)), calc(var(--x) + var(--half)) calc(var(--y) + var(--half)), calc(var(--x) - var(--half)) calc(var(--y) + var(--half))); }
-/* Once the scene plays, the canvas draws the tree too. */
-.start:is(.start-playing, .start-about-open, .start-people-open, .start-section-open) .start-dots { visibility: hidden; }
+.start-window { --half: calc(.055 * var(--w)); --x: 46%; --y: 48%; position: absolute; inset: 0; transition: opacity .6s; clip-path: polygon(calc(var(--x) - var(--half)) calc(var(--y) - var(--half)), calc(var(--x) + var(--half)) calc(var(--y) - var(--half)), calc(var(--x) + var(--half)) calc(var(--y) + var(--half)), calc(var(--x) - var(--half)) calc(var(--y) + var(--half))); }
+/* Once the scene plays, the canvas draws the blossoms too, in dots twice the size. */
+.start:is(.start-playing, .start-about-open, .start-people-open, .start-section-open) .start-dots { opacity: 0; transition: opacity .7s; }
 .start:is(.start-playing, .start-about-open, .start-people-open, .start-section-open) .start-window { opacity: 0; }
 .start-art canvas { transition: opacity 1.2s; }
 .start:is(.start-about-open, .start-people-open, .start-section-open) .start-art canvas { opacity: .5; } /* DIM in PeoplePond.tsx and dotStage.ts */
-.start-name { transition: top 1.2s cubic-bezier(.6, 0, .2, 1), text-shadow 1.2s; position: absolute; left: 50%; top: calc(42dvh + .12 * var(--h) + 24px); translate: -50%; margin: 0; font-size: 32px; line-height: 1.2; white-space: nowrap; text-shadow: 0 0 12px #0b0c0e, 0 0 4px #0b0c0e, 0 0 2px #0b0c0e; }
+.start-name { transition: top 1.2s cubic-bezier(.6, 0, .2, 1), text-shadow 1.2s; position: absolute; left: 50%; top: min(var(--top) + .8 * var(--h) + 24px, 100dvh - 64px); translate: -50%; margin: 0; font-size: 32px; line-height: 1.2; white-space: nowrap; text-shadow: 0 0 12px #0b0c0e, 0 0 4px #0b0c0e, 0 0 2px #0b0c0e; }
 .start-name button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-shadow: inherit; text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; transition: color .2s; }
 .start-name button:hover, .start-name button:focus-visible { outline: none; color: #fff; text-decoration-line: underline; }
 .start-about-open .start-name { top: 20dvh; text-shadow: none; }
@@ -287,13 +265,14 @@ button:focus-visible, .maker-field input:focus-visible { outline: 2px solid var(
 .section-tabs button[aria-pressed="true"] { color: #fff; }
 .section-tabs button:is(:hover, :focus-visible, [aria-pressed="true"]) { text-decoration-line: underline; }
 .section-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.section-stars button { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
-.section-stars svg { display: block; width: 44px; height: 44px; margin: 4px; fill: #fff; overflow: visible; background: radial-gradient(rgba(11, 12, 14, .8) 25%, transparent 68%); transition: scale .25s; }
-.section-stars button:is(:hover, .is-near, .is-open) { z-index: 1; }
-.section-stars button:is(:hover, .is-near, .is-open) svg { scale: 1.5; }
-.section-stars button span { position: absolute; left: 50%; top: 54px; translate: -50%; font: 400 19px/1.3 var(--font-serif), serif; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
-.section-stars button:is(:hover, .is-near) span { opacity: 1; }
+.section-markers button { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+.section-markers svg { display: block; width: 44px; height: 44px; margin: 4px; fill: #fff; overflow: visible; background: radial-gradient(rgba(11, 12, 14, .8) 25%, transparent 68%); transition: scale .25s; }
+.section-markers button:is(:hover, .is-near, .is-open) { z-index: 1; }
+.section-markers button:is(:hover, .is-near, .is-open) svg { scale: 1.5; }
+.section-markers button span { position: absolute; left: 50%; top: 54px; translate: -50%; font: 400 19px/1.3 var(--font-serif), serif; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.section-markers button:is(:hover, .is-near) span { opacity: 1; }
 .section-credit { position: absolute; right: 14px; bottom: 10px; color: #8d8f94; font-size: 11px; text-decoration: none; }
+.section-job .section-credit { color: #d6d4d0; text-shadow: 0 0 3px #0b0c0e, 0 0 6px #0b0c0e, 0 0 10px #0b0c0e; }
 .section-credit:hover { text-decoration: underline; }
 @media (min-width: 600px) and (max-width: 859px) { .section-text { left: 50%; right: auto; width: 520px; translate: -50%; } }
 @media (max-width: 859px) and (max-height: 680px) {
@@ -306,10 +285,52 @@ button:focus-visible, .maker-field input:focus-visible { outline: 2px solid var(
   .section-tabs { gap: 0 16px; }
   .section-words { margin-top: 5px; padding-bottom: 12px; font-size: 13px; line-height: 1.45; mask-image: linear-gradient(#000 calc(100% - 16px), transparent); }
 }
+@media (min-width: 600px) and (max-width: 859px) and (max-height: 500px) {
+  .section-job .section-text { left: 4vw; width: 36vw; translate: none; max-height: calc(90dvh - 48px); }
+}
 @media (min-width: 860px) {
-  .section-experience .section-text { left: 50%; right: auto; translate: -50%; width: 470px; max-height: calc(50dvh - 62px); }
-  .section:is(.section-projects, .section-interests) .section-text { left: max(5vw, 50vw - 620px); right: auto; top: 50%; translate: 0 -50%; width: 350px; max-height: calc(90dvh - 130px); margin-top: 24px; }
+  .section-experience .section-text { left: 50%; right: auto; translate: -50%; width: 470px; }
+  .section:is(.section-projects, .section-interests, .section-job) .section-text { left: max(5vw, 50vw - 620px); right: auto; top: 50%; translate: 0 -50%; width: 350px; max-height: calc(90dvh - 130px); margin-top: 24px; }
   .section-interests .section-tabs { flex-direction: column; align-items: flex-start; }
   .section-interests .section-story { margin-top: 12px; min-height: 170px; }
 }
 @media (prefers-reduced-motion: reduce) { .section-text .section-story.section-story, .section-tabs.section-tabs { animation: none; } }
+
+.section-experience .section-text { max-height: calc(var(--summit, 56dvh) - 5dvh - 115px); }
+.section-experience .section-list { min-height: 0; overflow-y: auto; }
+.section-experience .section-markers button { top: -48px; }
+@media (max-height: 680px) {
+  .section-experience .section-text { top: calc(5dvh + 48px); max-height: calc(var(--summit, 66dvh) - 5dvh - 100px); }
+  .section-experience .section-list button { padding: 2px 0; }
+  .section-experience .section-list { margin-bottom: 6px; }
+}
+@media (max-height: 450px) and (min-width: 600px) {
+  .section-experience .section-text { width: min(550px, 100vw - 48px); }
+  .section-experience .section-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+  .section-experience .section-list button { gap: 4px; }
+  .section-experience .section-list span:first-child { font-size: 16px; }
+  .section-experience .section-list span:last-child { font-size: 11px; }
+}
+.section-experience .section-markers svg { transform-origin: bottom center; background: none; filter: drop-shadow(0 1px 3px #0b0c0e); }
+.section-experience .section-markers button span { top: 58px; width: 170px; text-align: center; left: clamp(111px - var(--anchor), 50%, 100vw - var(--anchor) - 59px); text-shadow: 0 1px 4px #0b0c0e, 0 1px 8px #0b0c0e; }
+@media (hover: none) {
+  .section-experience .section-markers button.is-open span { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-markers button :is(svg, span) { transition: none; }
+}
+
+/* Concerts: the dots form the photos, and a square shows the real ones, as on the opening page. */
+.show-caption { position: absolute; top: calc(100dvh - 108px); left: 24px; right: 24px; text-align: center; animation: start-about-in .8s .5s both; }
+.show-caption h2 { margin: 0; font: 400 22px/1.25 var(--font-serif), serif; }
+.show-caption .section-role { font-size: 13px; line-height: 1.5; }
+.show-dots { display: flex; justify-content: center; margin-top: 6px; }
+.show-dots button { flex: 0 1 18px; height: 28px; padding: 0; border: 0; background: radial-gradient(circle, #6f7176 2.5px, transparent 3px); cursor: pointer; }
+.show-dots button:hover { background: radial-gradient(circle, #fff 2.5px, transparent 3px); }
+.show-dots button[aria-pressed="true"] { background: radial-gradient(circle, #ef7d92 4px, transparent 4.5px); }
+@media (min-width: 860px), (min-width: 600px) and (max-height: 500px) { .show-caption { left: 43vw; right: 5vw; } }
+@media (min-width: 600px) and (max-width: 859px) and (max-height: 500px) { .section:has(.show-caption) .section-text { left: 24px; width: 38vw; translate: none; max-height: calc(95dvh - 60px); } }
+.photo-window { --y: 50%; cursor: pointer; container-type: size; position: absolute; touch-action: none; }
+.photo-window > div { --half: 16cqh; display: flex; gap: 2.2222cqh; width: 100%; height: 100%; clip-path: polygon(calc(var(--x) - var(--half)) calc(var(--y) - var(--half)), calc(var(--x) + var(--half)) calc(var(--y) - var(--half)), calc(var(--x) + var(--half)) calc(var(--y) + var(--half)), calc(var(--x) - var(--half)) calc(var(--y) + var(--half))); }
+.photo-window img { display: block; min-width: 0; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .show-caption { animation: none; } }

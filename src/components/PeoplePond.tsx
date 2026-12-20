@@ -24,7 +24,7 @@ void main() {
   vec2 start = origin + (cell + 0.5) * pitch;
   float a = rand(cell), b = rand(cell + 7.0);
   // Dots let go from the tree outward, brighten as they come loose, then sink out of sight.
-  vec2 tree = art.xy + art.zw * vec2(0.506, 0.4145);
+  vec2 tree = art.xy + art.zw * vec2(0.501, 0.595);
   float p = clamp((fall - distance(start, tree) / length(screen) - 0.7 * b) / (1.5 + 0.5 * a), 0.0, 1.0);
   vec2 pos = start + vec2(sin(p * 7.0 + a * 20.0) * 14.0 * p, (0.25 + 0.3 * b) * screen.y * p * p);
   float alpha = mix(${DIM}, 0.9, smoothstep(0.0, 0.3, p)) * (1.0 - smoothstep(0.45, 1.0, p));
@@ -154,7 +154,7 @@ export default function PeoplePond({ artRef, leaving, onClosed }: { artRef: Reac
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         // The landscape's grid, trimmed to the screen; numbers match dotScene.ts.
         // The browser draws the landscape's canvas on whole pixels.
-        const box = art.getBoundingClientRect(), px = box.width / 2352, pitch = 3.4 * px;
+        const box = art.getBoundingClientRect(), px = box.width / 1959, pitch = 3.4 * px;
         const left = Math.round(box.left * dpr) / dpr, top = Math.round(box.top * dpr) / dpr;
         let ox = left - 3 * px, oy = top - 1.4 * px;
         ox += Math.floor(-ox / pitch) * pitch; oy += Math.floor(-oy / pitch) * pitch;

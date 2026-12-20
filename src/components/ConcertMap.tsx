@@ -8,6 +8,31 @@ export const cities = Array.from(new Set(shows.map(show => show.city))).map(name
   return { name, stops, x: (longitude! + 125) * 8, y: (50 - latitude!) * 10 };
 });
 
+// Favorites first; the rest are in no particular order. Travis Scott has no photos, so it goes last.
+const order = [
+  "show-16", // Porter Robinson at Zedd in the Park
+  "show-19", // Zedd at Zedd in the Park
+  "show-13", // Tiffany Day
+  "show-20", // glaive
+  "show-7", // TWICE at Lollapalooza 2025
+  "show-17", // Ninajirachi
+  "show-14", // LE SSERAFIM
+  "show-12", // Joji
+  "show-4", // Steve Lacy
+  "show-10", // TWICE
+  "show-1", // Bastille
+  "show-18", // Baby Keem
+  "show-8", // d4vd
+  "show-3", // The Kid LAROI, 2023
+  "show-15", // Frost Children
+  "show-6", // Games We Play
+  "show-11", // The Kid LAROI, 2024
+  "show-9", // The Living Tombstone
+  "show-2", // The Kid LAROI, 2022
+  "show-5", // Travis Scott
+];
+export const ranked = order.map(id => shows.find(show => show.id === id)!);
+
 export function formatDate(date: string) {
   return new Date(`${date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }

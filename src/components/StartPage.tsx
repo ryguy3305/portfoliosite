@@ -106,7 +106,7 @@ export default function StartPage() {
       onKeyDown={e => { if (e.key !== "Escape" || e.defaultPrevented) return; e.preventDefault(); back(); }}
       onCancel={e => { e.preventDefault(); back(); }} onClose={openDialog}>
       <div ref={artRef} className="start-art">
-        <img className="start-dots" src="/start/tree-dots.svg" alt="Dotted picture of a tree in blossom" draggable={false} />
+        <img className="start-dots" src="/start/tree-dots.svg" alt="Dotted picture of cherry blossoms" draggable={false} />
         <div ref={photoRef} className="start-window">
           <img src="/start/tree.webp" alt="" draggable={false} />
         </div>
