@@ -52,15 +52,15 @@ void main() { outColor = vec4(textureLod(photo, grid.xy + floor(gl_FragCoord.xy)
 type Spots = { xy: Float32Array; color: Uint8Array };
 type Trip = { from: Spots; to: Spots; scene: Scene; lift: number; swirl: number; pivot: [number, number]; seconds: number };
 
-const images = new Map<string, Promise<HTMLImageElement>>();
+// Bitmaps are decoded off the main thread; an <img> would be decoded again when drawn, stalling the page.
+const images = new Map<string, Promise<ImageBitmap>>();
 const load = (src: string) => {
-  if (!images.has(src)) {
-    const img = new Image();
-    img.src = src;
-    images.set(src, img.decode().then(() => img));
-  }
+  if (!images.has(src)) images.set(src, fetch(src).then(r => r.blob()).then(blob => createImageBitmap(blob)));
   return images.get(src)!;
 };
+
+// Lets the page draw a frame between heavy steps.
+const breathe = () => new Promise(resolve => setTimeout(resolve));
 
 const compile = (gl: WebGL2RenderingContext, vertex: string, fragment: string) => {
   const program = gl.createProgram();
@@ -81,12 +81,13 @@ const random = (seed: number) => () => {
   return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
 };
 
-// Item numbers ordered by key.
-const order = (keys: Float64Array) => {
-  const n = keys.length, packed = new Float64Array(n);
-  for (let i = 0; i < n; i++) packed[i] = Math.round(keys[i] * 16) * n + i;
+// Item numbers 0 to n, ordered by key. Plain loops, because Array.from is slow at this size.
+const order = (n: number, key: (i: number) => number) => {
+  const packed = new Float64Array(n), items = new Uint32Array(n);
+  for (let i = 0; i < n; i++) packed[i] = Math.round(key(i) * 16) * n + i;
   packed.sort();
-  return Uint32Array.from(packed, v => v % n);
+  for (let i = 0; i < n; i++) items[i] = packed[i] % n;
+  return items;
 };
 
 const pixelsOf = (img: CanvasImageSource, w: number, h: number, x = 0, y = 0, dw = w, dh = h, extra?: (ctx: CanvasRenderingContext2D) => void) => {
@@ -197,13 +198,13 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
   // Sends the lit spots to the nearest dots in reading order, so neighbors travel together. Spare dots fade where they are.
   const assign = (from: Spots, spots: number[], colors: number[]): Spots => {
     const count = Math.min(n, spots.length / 2), xy = from.xy.slice(), color = new Uint8Array(n * 4), rand = random(3), band = W / 24;
-    const pick = order(Float64Array.from({ length: n }, (_, i) => (from.color[i * 4 + 3] ? 0 : 1) + rand())).subarray(0, count);
+    const pick = order(n, i => (from.color[i * 4 + 3] ? 0 : 1) + rand()).subarray(0, count);
     const key = (x: number, y: number) => Math.floor(Math.max(0, x + (rand() - 0.5) * band) / band) * 10000 + y;
-    const dots = order(Float64Array.from(pick, i => key(from.xy[i * 2], from.xy[i * 2 + 1])));
+    const dots = order(count, i => key(from.xy[pick[i] * 2], from.xy[pick[i] * 2 + 1]));
     let minX = Infinity, maxX = -Infinity;
     for (let i = 0; i < count; i++) { minX = Math.min(minX, spots[i * 2]); maxX = Math.max(maxX, spots[i * 2]); }
     const stretch = W / (maxX - minX || 1);
-    const places = order(Float64Array.from({ length: count }, (_, i) => key((spots[i * 2] - minX) * stretch, spots[i * 2 + 1] + 5000)));
+    const places = order(count, i => key((spots[i * 2] - minX) * stretch, spots[i * 2 + 1] + 5000));
     for (let i = 0; i < count; i++) {
       const d = pick[dots[i]], s = places[i];
       xy[d * 2] = spots[s * 2]; xy[d * 2 + 1] = spots[s * 2 + 1];
@@ -223,7 +224,7 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
       const xy = new Float32Array(n * 2), color = new Uint8Array(n * 4), rand = random(5);
       for (let c = 0; c < cols; c++) {
         // Dots stay in their column but trade heights, so the range builds itself from the dots below and above.
-        const slots = order(Float64Array.from({ length: rows }, (_, r) => r + rand() * rows * 0.45));
+        const slots = order(rows, r => r + rand() * rows * 0.45);
         for (let r = 0; r < rows; r++) {
           const i = r * cols + c, spot = slots[r] * cols + c;
           xy[i * 2] = home.xy[spot * 2]; xy[i * 2 + 1] = home.xy[spot * 2 + 1];
@@ -237,16 +238,22 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
 
     if (scene === "galaxy") {
       const size = 450, data = pixelsOf(await load("/scenes/galaxy.webp"), size, size), rand = random(11);
-      const { r } = galaxy(), dots = Math.min(n * 0.8, (2.6 * r * r) / (pitch * pitch)), spots: number[] = [], colors: number[] = [];
-      for (let tries = 0; spots.length < dots * 2 && tries < dots * 60; tries++) {
-        const u = rand(), v = rand(), at = (Math.floor(v * size) * size + Math.floor(u * size)) * 4;
-        const bright = (data[at] * 0.35 + data[at + 1] * 0.4 + data[at + 2] * 0.25) / 255;
-        if (rand() > bright * 1.6) continue;
-        const gain = Math.min(1.9, 235 / Math.max(data[at], data[at + 1], data[at + 2])), alpha = Math.min(1, 0.45 + bright * 1.1);
-        spots.push(u * 2 - 1, v * 2 - 1);
+      await breathe();
+      const { r } = galaxy(), dots = Math.floor(Math.min(n * 0.8, (2.6 * r * r) / (pitch * pitch))), spots: number[] = [], colors: number[] = [];
+      // Brighter parts of the photo get more dots: pick along a running total of brightness.
+      const brightness = (at: number) => (data[at] * 0.35 + data[at + 1] * 0.4 + data[at + 2] * 0.25) / 255;
+      const total = new Float64Array(size * size);
+      for (let i = 0, sum = 0; i < total.length; i++) total[i] = sum += Math.min(1, brightness(i * 4) * 1.6);
+      for (let d = 0; d < dots; d++) {
+        const goal = rand() * total[total.length - 1];
+        let low = 0, high = total.length - 1;
+        while (low < high) { const mid = (low + high) >> 1; if (total[mid] < goal) low = mid + 1; else high = mid; }
+        const at = low * 4, gain = Math.min(1.9, 235 / Math.max(data[at], data[at + 1], data[at + 2])), alpha = Math.min(1, 0.45 + brightness(at) * 1.1);
+        spots.push((((low % size) + rand()) / size) * 2 - 1, ((Math.floor(low / size) + rand()) / size) * 2 - 1);
         for (let k = 0; k < 3; k++) colors.push(data[at + k] * gain * alpha);
         colors.push(255 * alpha);
       }
+      await breathe();
       // Some of the rest become stars scattered behind it; they turn with the disk too.
       for (let i = 0; i < dots * 0.02; i++) {
         const angle = rand() * 6.2832, far = 0.9 + rand() * 2.2, alpha = 0.12 + rand() * 0.4;
@@ -267,10 +274,10 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
 
     const img = await load(`/scenes/${PICTURES[scene]}`);
     const room = W >= 860 ? { x: W * 0.69, y: H * 0.55, w: W * 0.52, h: H * 0.7 } : { x: W / 2, y: H * 0.79, w: W - 48, h: H * 0.36 };
-    const fit = Math.min(room.w / img.naturalWidth, room.h / img.naturalHeight, scene === "games" ? Infinity : 640 / Math.max(img.naturalWidth * 0.8, img.naturalHeight));
+    const fit = Math.min(room.w / img.width, room.h / img.height, scene === "games" ? Infinity : 640 / Math.max(img.width * 0.8, img.height));
     // The dotted characters look right only when every one of their dots is whole, or doubled.
     const scale = scene === "games" ? Math.max(Math.min(1, fit / pitch), Math.floor(fit / pitch)) : fit / pitch;
-    const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+    const w = img.width * scale, h = img.height * scale;
     const x = Math.round((room.x - ox) / pitch - w / 2), y = Math.round((room.y - oy) / pitch - h / 2);
     const data = pixelsOf(img, cols, rows, x, y, w, h, ctx => {
       if (scene !== "concerts") return;
@@ -385,5 +392,6 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
   fill("a", home!.xy); fill("b", home!.xy); fill("colorA", home!.color); fill("colorB", home!.color);
   draw();
   window.addEventListener("resize", onResize);
+  await breathe();
   return { show, leave, destroy: () => { stopped = true; cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); } };
 }
