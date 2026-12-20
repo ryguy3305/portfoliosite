@@ -79,6 +79,6 @@ export const interests: { id: "concerts" | "cubes" | "games" | "cards" | "albums
   { id: "cards", name: "trading cards", picture: "A fanned hand of cards drawn in dots", text: "I’m into trading cards, too." },
   {
     id: "albums", name: "albums", picture: "Four album covers drawn in dots",
-    text: "Four favorites: In Rainbows by Radiohead, Blonde by Frank Ocean, Currents by Tame Impala, and Rumours by Fleetwood Mac.",
+    text: "Four favorites, by Radiohead, Frank Ocean, Tame Impala, and Fleetwood Mac.",
   },
 ];
