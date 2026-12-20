@@ -2,6 +2,8 @@ import { cities } from "@/components/ConcertMap";
 
 // Rearranges the landscape's own dots into other scenes and back. Every dot keeps its size; only its place and color change.
 // Grid numbers match dotScene.ts: dots are 3.4 photo pixels apart on a 2352 by 1568 photo.
+// Photos: mountains.webp is by Sam Ferrara (unsplash.com/photos/1527pjeb6jg, Unsplash License); galaxy.webp is NGC 1232 by ESO
+// (eso.org/public/images/eso9845d, CC BY 4.0, credited on the page). The cube and cards are drawn for this site.
 export const DIM = 0.5; // the landscape's opacity behind the bio (.start-art canvas in globals.css)
 
 export type Scene = "mountains" | "galaxy" | "concerts" | "cubes" | "games" | "cards" | "albums";
@@ -264,7 +266,7 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
     }
 
     const img = await load(`/scenes/${PICTURES[scene]}`);
-    const room = W >= 860 ? { x: W * 0.69, y: H * 0.55, w: W * 0.52, h: H * 0.7 } : { x: W / 2, y: H * 0.765, w: W - 48, h: H * 0.4 };
+    const room = W >= 860 ? { x: W * 0.69, y: H * 0.55, w: W * 0.52, h: H * 0.7 } : { x: W / 2, y: H * 0.79, w: W - 48, h: H * 0.36 };
     const fit = Math.min(room.w / img.naturalWidth, room.h / img.naturalHeight, scene === "games" ? Infinity : 640 / Math.max(img.naturalWidth * 0.8, img.naturalHeight));
     // The dotted characters look right only when every one of their dots is whole, or doubled.
     const scale = scene === "games" ? Math.max(Math.min(1, fit / pitch), Math.floor(fit / pitch)) : fit / pitch;

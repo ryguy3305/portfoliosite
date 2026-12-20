@@ -21,7 +21,6 @@ const work = [
   {
     name: "Game I/O",
     role: "Co-founder",
-    hue: 280,
     description: (
       <>
         <p>In my first semester with OHI/O, I joined the sponsorship and marketing committees and quickly fell in love with the mission: empowering the tech community at Ohio State and beyond.</p>
@@ -35,7 +34,6 @@ const work = [
   {
     name: "MakeOHI/O",
     role: "Co-lead · 2026",
-    hue: 30,
     description: (
       <>
         <p>That same semester, a sudden change in leadership left MakeOHI/O without a lead. I handed Game I/O to <a href={people.tony}>Tony</a> and <a href={people.angelina}>Angelina</a>, who absolutely killed it (<a href={gameReport}>see their report</a>), and stepped in to lead MakeOHI/O with <a href={people.pratham}>Pratham</a>.</p>
@@ -48,7 +46,6 @@ const work = [
   {
     name: "HackOHI/O",
     role: "Co-lead · 2026",
-    hue: 0,
     description: (
       <>
         <p>After MakeOHI/O, I knew I wanted to lead the organization and its largest event. I teamed up with <a href={people.will}>Will</a>, our longtime tech lead, and we ran HackOHI/O together.</p>
@@ -62,35 +59,27 @@ const work = [
 export default function Ohio() {
   return (
     <main className="portfolio">
-      <Link href="/" className="concert-home">← Ryan Jackman</Link>
-      <FishToggle className="home-fish-toggle" />
-      <aside className="construction" role="note">
-        <p className="construction-title">Under construction</p>
-        <p>This page isn’t finished yet :) Here’s a preview.</p>
-      </aside>
+      <p className="page-name"><Link href="/#bio">Ryan Jackman</Link></p>
       <header className="intro">
         <h1>OHI/O</h1>
         <p>I’ve been president of <a href="https://hack.osu.edu/">OHI/O</a>, Ohio State’s hackathon organization, since August 2024. I lead a 20+ member executive board that runs a year-round program for 800+ participants. Here’s what I’ve built and led.</p>
+        <p>This page isn’t finished yet :) Here’s a preview.</p>
+        <p className="page-links"><Link href="/#experience/ohio">back</Link><FishToggle /></p>
       </header>
       <ol className="ohio-list">
-        {work.map((item, i) => (
+        {work.map((item) => (
           <li key={item.name} className="ohio-item">
-            <div className="ohio-photo" style={{ "--hue": item.hue } as React.CSSProperties} role="img" aria-label={`Photo placeholder for ${item.name}`}>
-              <span>{item.name}</span>
-            </div>
-            <p className="ohio-eyebrow"><span>{String(i + 1).padStart(2, "0")}</span>{item.role}</p>
             <h2>{item.name}</h2>
+            <p className="ohio-role">{item.role}</p>
             <div className="ohio-description">{item.description}</div>
-            <ul className="ohio-stats">
-              {item.stats.map((stat) => <li key={stat}>{stat}</li>)}
-            </ul>
-            {item.link && <p className="ohio-link"><a href={item.link.href}>{item.link.label} →</a></p>}
+            <p className="ohio-stats">{item.stats.join(", ")}</p>
+            {item.link && <p className="ohio-link"><a href={item.link.href}>{item.link.label}</a></p>}
           </li>
         ))}
       </ol>
       <section className="ohio-next" aria-labelledby="ohio-next-title">
-        <p className="ohio-eyebrow">Coming soon</p>
         <h2 id="ohio-next-title">What’s next</h2>
+        <p className="ohio-role">Coming soon</p>
         <p className="ohio-description"><a href={people.christian}>Christian</a> and I are back in the kitchen, cooking up something brand new for OHI/O. AI is changing the industry fast, and we want Ohio State students to be more than prepared for it. We want them to be top talent.</p>
       </section>
     </main>

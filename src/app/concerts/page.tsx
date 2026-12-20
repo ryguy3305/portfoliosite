@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 export default function Concerts() {
   return (
     <main className="portfolio">
-      <Link href="/" className="concert-home">← Ryan Jackman</Link>
-      <FishToggle className="home-fish-toggle" />
+      <p className="page-name"><Link href="/#bio">Ryan Jackman</Link></p>
       <header className="intro">
         <h1>Concerts</h1>
+        <p className="page-links"><Link href="/#interests/concerts">back</Link><FishToggle /></p>
       </header>
       <ConcertSpotlight />
     </main>

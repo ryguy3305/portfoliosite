@@ -15,11 +15,11 @@ export default async function Sign() {
   const entries = await latestFish();
   return (
     <main className="portfolio">
-      <Link href="/" className="concert-home">← Ryan Jackman</Link>
-      <FishToggle className="home-fish-toggle" />
+      <p className="page-name"><Link href="/#bio">Ryan Jackman</Link></p>
       <header className="intro">
         <h1>Sign the pond</h1>
         <p>Every koi swimming behind this site was made by someone who stopped by. Make yours, sign it, and it joins the pond.</p>
+        <p className="page-links"><Link href="/#people">back</Link><FishToggle /></p>
       </header>
       <FishMaker />
       <section aria-labelledby="guestbook-title">
