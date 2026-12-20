@@ -226,17 +226,17 @@ button:focus-visible, .maker-field input:focus-visible { outline: 2px solid var(
 
 /* Start page. The photo is --w by --h and covers the screen, with its tree (50.6% across, 41% down) centered a little
    above the middle. --x, --y and --half are the window's center and half its size; it rests on the tree until the pointer moves. */
-.start { --h: max(120dvh, 80vw); --w: calc(1.5 * var(--h)); position: fixed; inset: 0; z-index: 3; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; outline: none; background: #0b0c0e; color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity .4s; }
+.start { --h: max(120dvh, 80vw); --w: calc(1.5 * var(--h)); position: fixed; inset: 0; z-index: 3; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; outline: none; background: #0b0c0e; color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
 .start::backdrop { background: none; }
-.start-leaving { opacity: 0; pointer-events: none; }
+.start-opening .start-art canvas { visibility: hidden; }
 .start-art { position: absolute; left: calc(50vw - .506 * var(--w)); top: calc(42dvh - .41 * var(--h)); width: var(--w); height: var(--h); }
 .start-art img, .start-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .start-window { --half: calc(.055 * var(--w)); --x: 46%; --y: 39%; position: absolute; inset: 0; transition: opacity .6s; clip-path: polygon(calc(var(--x) - var(--half)) calc(var(--y) - var(--half)), calc(var(--x) + var(--half)) calc(var(--y) - var(--half)), calc(var(--x) + var(--half)) calc(var(--y) + var(--half)), calc(var(--x) - var(--half)) calc(var(--y) + var(--half))); }
 /* Once the scene plays, the canvas draws the tree too. */
-.start:is(.start-playing, .start-about-open, .start-people-open) .start-dots { visibility: hidden; }
-.start:is(.start-playing, .start-about-open, .start-people-open) .start-window { opacity: 0; }
+.start:is(.start-playing, .start-about-open, .start-people-open, .start-section-open) .start-dots { visibility: hidden; }
+.start:is(.start-playing, .start-about-open, .start-people-open, .start-section-open) .start-window { opacity: 0; }
 .start-art canvas { transition: opacity 1.2s; }
-.start:is(.start-about-open, .start-people-open) .start-art canvas { opacity: .5; } /* DIM in PeoplePond.tsx */
+.start:is(.start-about-open, .start-people-open, .start-section-open) .start-art canvas { opacity: .5; } /* DIM in PeoplePond.tsx and dotStage.ts */
 .start-name { transition: top 1.2s cubic-bezier(.6, 0, .2, 1), text-shadow 1.2s; position: absolute; left: 50%; top: calc(42dvh + .12 * var(--h) + 24px); translate: -50%; margin: 0; font-size: 32px; line-height: 1.2; white-space: nowrap; text-shadow: 0 0 12px #0b0c0e, 0 0 4px #0b0c0e, 0 0 2px #0b0c0e; }
 .start-name button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-shadow: inherit; text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; transition: color .2s; }
 .start-name button:hover, .start-name button:focus-visible { outline: none; color: #fff; text-decoration-line: underline; }
@@ -260,14 +260,53 @@ button:focus-visible, .maker-field input:focus-visible { outline: 2px solid var(
 .pond-card button { flex: none; padding: 2px 0; border: 0; background: none; font: inherit; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 4px; cursor: pointer; }
 .pond-card button:hover { text-decoration-color: currentColor; }
 @media (max-width: 859px) { .start:has(.pond-card) .start-people { visibility: hidden; } }
-.start-people-open .start-name { top: 5dvh; }
-.start-people { position: absolute; top: calc(5dvh + 50px); left: 50%; translate: -50%; width: min(440px, 100vw - 48px); text-align: center; text-wrap: pretty; font-size: 15px; line-height: 1.55; text-shadow: 0 0 10px #0b0c0e, 0 0 4px #0b0c0e, 0 0 2px #0b0c0e; animation: start-about-in .8s 2.6s both, start-people-dim 2s 11s forwards; }
+.start:is(.start-people-open, .start-section-open) .start-name { top: 5dvh; text-shadow: none; }
+.start-people { position: absolute; top: calc(5dvh + 50px); left: 50%; translate: -50%; width: min(440px, 100vw - 48px); text-align: center; text-wrap: pretty; font-size: 15px; line-height: 1.55; animation: start-about-in .8s 2.6s both, start-people-dim 2s 11s forwards; }
 .start-people:hover, .start-people:focus-within { animation: start-about-in .8s 2.6s both; }
 @keyframes start-people-dim { to { opacity: .7; } }
 .start-people-links { display: flex; justify-content: center; gap: 22px; margin-top: 8px; }
-.start-people-links :is(a, button) { padding: 2px 0; border: 0; background: none; font: inherit; color: #fff; text-shadow: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 4px; cursor: pointer; }
+.start-people-links :is(a, button) { padding: 2px 0; border: 0; background: none; font: inherit; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 4px; cursor: pointer; }
 .start-people-links :is(a, button):hover { text-decoration-color: currentColor; }
 /* Touch screens have no hover, so a slow pulse hints that the name can be tapped. */
 @media (hover: none) and (prefers-reduced-motion: no-preference) { .start-name button { animation: start-pulse 3.5s ease-in-out infinite; } }
 @keyframes start-pulse { 50% { color: #ef7d92; } }
-@media (prefers-reduced-motion: reduce) { .start, .start-window, .start-name, .start-art canvas { transition: none; } .start-about, .start-people, .pond-card { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .start-window, .start-name, .start-art canvas { transition: none; } .start-about, .start-people, .pond-card { animation: none; } }
+
+/* Experience, projects and interests. Wide screens put the text in the open sky (experience) or left of the scene;
+   narrow ones put it above the scene. Long stories scroll in place. */
+.section, .section canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.section-text { position: absolute; left: 24px; right: 24px; top: calc(5dvh + 62px); max-height: calc(54dvh - 62px); display: flex; flex-direction: column; font-size: 15px; line-height: 1.6; outline: none; touch-action: pan-y; user-select: text; -webkit-user-select: text; }
+.section-story { display: flex; flex-direction: column; min-height: 0; animation: start-about-in .5s both; }
+.section-text > .section-story:first-child:has(.section-list), .section-tabs { animation: start-about-in .8s .5s both; }
+.section-text h2 { margin: 0; font: 400 26px/1.25 var(--font-serif), serif; }
+.section-role { color: #b9b7b3; font-size: 14px; }
+.section-words { min-height: 0; margin-top: 10px; padding-bottom: 22px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
+.section-links { flex: none; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.section-links :is(a, button), .pond-card button { padding: 2px 0; border: 0; background: none; font: inherit; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 4px; cursor: pointer; }
+.section-links :is(a, button):hover { text-decoration-color: currentColor; }
+.section-list { margin: 0 0 14px; padding: 0; list-style: none; }
+.section-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; padding: 5px 0; border: 0; background: none; font: inherit; color: #fff; text-align: left; cursor: pointer; }
+.section-list span:first-child { font: 400 20px/1.35 var(--font-serif), serif; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.section-list span:last-child { flex: none; color: #b9b7b3; font-size: 13px; }
+.section-list button:is(:hover, :focus-visible) span:first-child { text-decoration-line: underline; }
+.section-list button:focus-visible, .section-tabs button:focus-visible { outline: none; }
+.section-tabs { flex: none; display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.section-tabs button { padding: 3px 0; border: 0; background: none; font: 400 20px/1.35 var(--font-serif), serif; color: #b9b7b3; text-underline-offset: 5px; text-decoration-thickness: 1px; cursor: pointer; }
+.section-tabs button[aria-pressed="true"] { color: #fff; }
+.section-tabs button:is(:hover, :focus-visible, [aria-pressed="true"]) { text-decoration-line: underline; }
+.section-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.section-stars button { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+.section-stars svg { display: block; width: 44px; height: 44px; margin: 4px; fill: #fff; overflow: visible; background: radial-gradient(rgba(11, 12, 14, .8) 25%, transparent 68%); transition: scale .25s; }
+.section-stars button:is(:hover, .is-near, .is-open) { z-index: 1; }
+.section-stars button:is(:hover, .is-near, .is-open) svg { scale: 1.5; }
+.section-stars button span { position: absolute; left: 50%; top: 54px; translate: -50%; font: 400 19px/1.3 var(--font-serif), serif; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.section-stars button:is(:hover, .is-near) span { opacity: 1; }
+.section-credit { position: absolute; right: 14px; bottom: 10px; color: #8d8f94; font-size: 11px; text-decoration: none; }
+.section-credit:hover { text-decoration: underline; }
+@media (min-width: 860px) {
+  .section-experience .section-text { left: 50%; right: auto; translate: -50%; width: 470px; max-height: calc(50dvh - 62px); }
+  .section:is(.section-projects, .section-interests) .section-text { left: max(5vw, 50vw - 620px); right: auto; top: 50%; translate: 0 -50%; width: 350px; max-height: calc(90dvh - 130px); margin-top: 24px; }
+  .section-interests .section-tabs { flex-direction: column; align-items: flex-start; }
+  .section-interests .section-story { margin-top: 12px; min-height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { .section-text .section-story.section-story, .section-tabs.section-tabs { animation: none; } }

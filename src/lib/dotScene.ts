@@ -39,8 +39,8 @@ const load = async (src: string) => {
   return img;
 };
 
-// Starts the scene once its images are ready. `done` resolves when the last dot has its color; `skip` jumps there.
-export async function playDotScene(canvas: HTMLCanvasElement) {
+// Starts the scene once its images are ready. `done` resolves when the last dot has its color; `skip` jumps there, as does `finished`.
+export async function playDotScene(canvas: HTMLCanvasElement, finished = false) {
   const [photo, dots] = await Promise.all([load("/start/tree.webp"), load("/start/scene-dots.png")]);
   const gl = canvas.getContext("webgl2");
   if (!gl) return { done: Promise.resolve(), skip: () => {} };
@@ -81,7 +81,7 @@ export async function playDotScene(canvas: HTMLCanvasElement) {
     gl.uniform1f(time, seconds);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
-  let skipped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let skipped = finished || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const done = new Promise<void>(resolve => {
     const start = performance.now();
     const frame = (now: number) => {

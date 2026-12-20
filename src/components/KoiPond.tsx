@@ -119,6 +119,7 @@ export default function KoiPond() {
   const labelRef = useRef<HTMLDivElement>(null);
   const setModeRef = useRef<(mode: Mode) => void>(null);
   const pathname = usePathname();
+  const covered = pathname === "/"; // the start page has its own pond
   // null until the saved preference is read, so the pond doesn't flash on for people who turned it off.
   const [enabled, setEnabled] = useState<boolean | null>(null);
   // Signed fish for this visit (random, from /api/fish); null until loaded so stock koi don't swap out mid-swim.
@@ -133,7 +134,7 @@ export default function KoiPond() {
   }, []);
 
   useEffect(() => {
-    if (!enabled || !pool) return;
+    if (!enabled || !pool || covered) return;
     const signed = [...pool];
     const canvas = canvasRef.current;
     const label = labelRef.current;
@@ -429,13 +430,13 @@ export default function KoiPond() {
       cancelAnimationFrame(raf);
       setModeRef.current = null;
     };
-  }, [enabled, pool]);
+  }, [enabled, pool, covered]);
 
   useEffect(() => {
     setModeRef.current?.(modeFor(pathname));
   }, [pathname]);
 
-  if (!enabled || !pool) return null;
+  if (!enabled || !pool || covered) return null;
   return (
     <>
       <canvas ref={canvasRef} className="koi-pond" aria-hidden="true" />
