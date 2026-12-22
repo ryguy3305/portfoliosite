@@ -4,6 +4,7 @@ import { NAME_MAX, PAINT_COLS, PAINT_ROWS, PALETTE, VARIETIES, type FishDesign }
 const profanity = new RegExpMatcher({ ...englishDataset.build(), ...englishRecommendedTransformers });
 const PAINT_RE = new RegExp(`^[0-${PALETTE.length - 1}]{${PAINT_ROWS * PAINT_COLS}}$`);
 const LINK_RE = /https?:|www\.|\.(com|net|org|io|xyz|ru)\b/i;
+const BLOCKED_RE = /[ck]arper/i;
 // Drop control/invisible characters and collapse whitespace.
 const clean = (v: unknown) => (typeof v === "string" ? v.replace(/[\p{C}]/gu, "").replace(/\s+/g, " ").trim() : "");
 
@@ -17,7 +18,7 @@ export function checkSignature(body: Record<string, unknown>): Signature | strin
   if (!name || name.replace(/[^a-z]/gi, "").toLowerCase() === "fish") return "This is for your name, not your fish’s!";
   if (name.length > NAME_MAX) return `Keep your name to ${NAME_MAX} characters.`;
   if (LINK_RE.test(name) || LINK_RE.test(message)) return "Links aren’t allowed.";
-  if (profanity.hasMatch(name) || profanity.hasMatch(message)) return "Please keep it friendly.";
+  if (BLOCKED_RE.test(name) || BLOCKED_RE.test(message) || profanity.hasMatch(name) || profanity.hasMatch(message)) return "Please keep it friendly.";
 
   const { variety, seed, colors, paint } = body;
   const v = Number.isInteger(variety) ? VARIETIES[variety as number] : undefined;
