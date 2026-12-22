@@ -21,11 +21,11 @@ const JELLY_COLORS: RGB[] = [[255, 110, 200], [170, 120, 255], [90, 220, 255], [
 const JELLY_GLYPHS = "*+=:";
 
 const modeFor = (path: string): Mode => (path.startsWith("/concerts") ? "jelly" : "koi");
-export const creatureCount = (W: number, H: number) => Math.round(Math.min(16, Math.max(6, (W * H) / 90000)));
+const creatureCount = (W: number, H: number) => Math.round(Math.min(16, Math.max(6, (W * H) / 90000)));
 
 // fromEdge: start just off-screen and swim inward (used when koi return after fireworks).
 // signed: the visitor-made fish to draw; without one it's one of the stock varieties.
-export function makeFish(W: number, H: number, i: number, fromEdge = false, signed?: SignedFish): Fish {
+function makeFish(W: number, H: number, i: number, fromEdge = false, signed?: SignedFish): Fish {
   const scale = 0.85 + Math.random() * 0.5;
   let x = Math.random() * W, y = Math.random() * H;
   if (fromEdge) {
@@ -119,7 +119,6 @@ export default function KoiPond() {
   const labelRef = useRef<HTMLDivElement>(null);
   const setModeRef = useRef<(mode: Mode) => void>(null);
   const pathname = usePathname();
-  const covered = pathname === "/"; // the start page has its own pond
   // null until the saved preference is read, so the pond doesn't flash on for people who turned it off.
   const [enabled, setEnabled] = useState<boolean | null>(null);
   // Signed fish for this visit (random, from /api/fish); null until loaded so stock koi don't swap out mid-swim.
@@ -134,7 +133,7 @@ export default function KoiPond() {
   }, []);
 
   useEffect(() => {
-    if (!enabled || !pool || covered) return;
+    if (!enabled || !pool) return;
     const signed = [...pool];
     const canvas = canvasRef.current;
     const label = labelRef.current;
@@ -430,13 +429,13 @@ export default function KoiPond() {
       cancelAnimationFrame(raf);
       setModeRef.current = null;
     };
-  }, [enabled, pool, covered]);
+  }, [enabled, pool]);
 
   useEffect(() => {
     setModeRef.current?.(modeFor(pathname));
   }, [pathname]);
 
-  if (!enabled || !pool || covered) return null;
+  if (!enabled || !pool) return null;
   return (
     <>
       <canvas ref={canvasRef} className="koi-pond" aria-hidden="true" />

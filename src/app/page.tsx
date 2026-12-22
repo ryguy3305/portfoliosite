@@ -1,17 +1,15 @@
 import Link from "next/link";
 import ExpandableEntry from "@/components/ExpandableEntry";
 import FishToggle from "@/components/FishToggle";
-import StartPage from "@/components/StartPage";
 
 export default function Home() {
   return (
     <main className="portfolio">
-      <StartPage />
       <FishToggle className="home-fish-toggle" />
       <header className="intro">
         <h1>Ryan Jackman</h1>
         <p>I’m studying computer science & engineering at Ohio State and expect to graduate in May 2027. I’ve interned in software engineering at Wells Fargo and computer engineering at Vertiv. At Vertiv, I built a platform that let 15+ engineers deploy in one click instead of six steps.</p>
-        <p>I’m also president of <Link href="/ohio">OHI/O</Link> (OSU’s Hackathon Program) and a TA for Software Startups.</p>
+        <p>I’m also president of <a href="https://hack.osu.edu/">OHI/O</a> and a TA for Software Startups.</p>
         <p>In my free time, I like going to <Link href="/concerts">concerts</Link>.</p>
         <p>The koi in the background were made by visitors. <Link href="/sign">Sign my site and add a fish to the pond</Link>.</p>
         <nav aria-label="Contact and profiles">
@@ -41,7 +39,7 @@ export default function Home() {
 
       <section aria-labelledby="leadership-title">
         <h2 id="leadership-title">Leadership</h2>
-        <ExpandableEntry logo="/logos/hack-ohio.svg" title="OHI/O (OSU’s Hackathon Program)" subtitle="President" date="Aug. 2024–present">
+        <ExpandableEntry logo="/logos/hack-ohio.svg" title="OHI/O" subtitle="President" date="Aug. 2024–present">
           <ul><li>Lead a 20+ member executive board running a year-round hackathon program for 800+ participants.</li><li>Led HackOHI/O 2026: 1,085 registrants from 57 schools, 16 sponsors, and a $100K+ budget.</li><li>Led <a href="https://hack.osu.edu/make/2026">MakeOHI/O 2026</a>: 475 registrants, 54 projects, and 22 mentors.</li><li>Created OHI/O’s first game jam.</li></ul>
         </ExpandableEntry>
         <ExpandableEntry logo="/logos/ohio-state.svg" title="CSE Peer Mentors" subtitle="Vice President · Ohio State College of Engineering" date="Previous">
