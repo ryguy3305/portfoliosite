@@ -1,5 +1,5 @@
 import { cities, shows } from "@/components/ConcertMap";
-import { cards } from "@/data/cards";
+import { stackFrom } from "@/data/cards";
 
 // Rearranges the landscape's own dots into other scenes and back. Every dot keeps its size; only its place and color change.
 // Grid numbers match dotScene.ts: dots are 3.4 photo pixels apart on a 1959 by 1306 photo.
@@ -116,6 +116,24 @@ const photoRow = async (photos: { src: string; width: number; height: number }[]
   row.width = widths.reduce((sum, w) => sum + w + gap, -gap); row.height = height;
   let x = 0;
   bitmaps.forEach((bitmap, i) => { row.getContext("2d")!.drawImage(bitmap, x, 0, widths[i], height); x += widths[i] + gap; });
+  return row;
+};
+
+// Piles of cards side by side, 900 high: the top card in front, the ones under it peeking out above and to the right.
+export const PILE = { step: 24, gap: 140 };
+export const pileLayout = (stacks: { width: number; height: number }[][]) => stacks.map(stack => {
+  const depth = stack.length - 1, h = 900 - depth * PILE.step;
+  const cards = stack.map((c, k) => ({ x: k * PILE.step, y: (depth - k) * PILE.step, w: (h * c.width) / c.height, h }));
+  return { width: Math.max(...cards.map(c => c.x + c.w)), cards };
+});
+const pileRow = async (stacks: { src: string; width: number; height: number }[][]) => {
+  const bitmaps = await Promise.all(stacks.map(stack => Promise.all(stack.map(c => load(c.src))))), layout = pileLayout(stacks), row = document.createElement("canvas");
+  row.width = layout.reduce((sum, slot) => sum + slot.width + PILE.gap, -PILE.gap); row.height = 900;
+  let x = 0;
+  layout.forEach((slot, i) => {
+    for (let k = slot.cards.length - 1; k >= 0; k--) { const c = slot.cards[k]; row.getContext("2d")!.drawImage(bitmaps[i][k], x + c.x, c.y, c.w, c.h); }
+    x += slot.width + PILE.gap;
+  });
   return row;
 };
 
@@ -332,9 +350,11 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
     }
 
     // A concert without photos gets the map of every city instead.
-    const photos = shows.find(show => scene === `concerts/${show.id}`)?.photos ?? cards.filter(card => scene === `cards/${card.id}`), map = scene.startsWith("concerts/") && !photos.length;
+    // Cards are "cards/<top of the first pile>/<top of the second>".
+    const stacks = scene.startsWith("cards/") ? scene.slice(6).split("/").map(id => stackFrom(id)) : null;
+    const photos = shows.find(show => scene === `concerts/${show.id}`)?.photos ?? [], map = scene.startsWith("concerts/") && !photos.length;
     const src = `/scenes/${map ? "map.png" : PICTURES[scene as keyof typeof PICTURES]}`;
-    const img = await (photos.length ? photoRow(photos) : load(src));
+    const img = await (stacks ? pileRow(stacks) : photos.length ? photoRow(photos) : load(src));
     const room = W >= 860
       ? { x: W * 0.69, y: H * 0.55, w: W * 0.52, h: H * 0.7 }
       : { x: W / 2, y: H * 0.79, w: W - 48, h: H * 0.36 };
@@ -365,7 +385,7 @@ export async function createDotStage(canvas: HTMLCanvasElement, art: HTMLElement
       colors.push(data[i * 4] * alpha, data[i * 4 + 1] * alpha, data[i * 4 + 2] * alpha, data[i * 4 + 3]);
     }
     const to = assign(from(), spots, colors);
-    if (photos.length) to.photos = [ox + x * pitch, oy + y * pitch, w * pitch, h * pitch];
+    if (photos.length || stacks) to.photos = [ox + x * pitch, oy + y * pitch, w * pitch, h * pitch];
     return to;
   };
 

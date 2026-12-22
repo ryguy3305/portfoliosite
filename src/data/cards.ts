@@ -26,3 +26,9 @@ export const cards = [
   { pile: "recently", id: "chikorita", name: "Chikorita", set: "Mega Evolution Promo #46", value: 5.47, width: 460, height: 640 },
   { pile: "recently", id: "sylveon-ex", name: "Sylveon ex", set: "Japanese Start Deck 100 Battle Collection #299, Mirror Holo", value: 4.99, width: 460, height: 640 },
 ].map(card => ({ ...card, src: `/cards/${card.id}.webp`, width: card.width ?? 646, height: card.height ?? 900 }));
+
+// A card on top of its pile, and the few under it, in order.
+export const stackFrom = (id: string, depth = 4) => {
+  const card = cards.find(c => c.id === id)!, pile = cards.filter(c => c.pile === card.pile), i = pile.indexOf(card);
+  return Array.from({ length: depth }, (_, k) => pile[(i + k) % pile.length]);
+};

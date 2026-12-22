@@ -1,10 +1,12 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type SetStateAction, useEffect, useRef, useState } from "react";
 import { formatDate, ranked } from "@/components/ConcertMap";
-import { cards, piles } from "@/data/cards";
+import { cards, piles, stackFrom } from "@/data/cards";
 import { experience, interests, projects } from "@/data/sections";
-import { createDotStage, type Scene } from "@/lib/dotStage";
+import { createDotStage, PILE, pileLayout, type Scene } from "@/lib/dotStage";
+
+type Pile = (typeof piles)[number];
 
 // Experience, projects and interests. The landscape's dots rearrange into a scene, with plain text beside or above it.
 // `route` is the section, plus the open entry or interest: "projects/boxart".
@@ -24,14 +26,16 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
   const onCards = interest.id === "cards";
   const browsing = section === "interests" && (interest.id === "concerts" || onCards) && !leaving;
   const [showIndex, setShowIndex] = useState(0);
-  const [pile, setPile] = useState<(typeof piles)[number]>("childhood");
-  const [cardIndex, setCardIndex] = useState(0);
+  // Both piles are shown side by side, each with its own card on top; the caption and arrows go with the chosen one.
+  const [pile, setPile] = useState<Pile>("childhood");
+  const [tops, setTops] = useState<Record<Pile, number>>({ childhood: 0, recently: 0 });
   const pileCards = cards.filter(c => c.pile === pile);
-  const show = ranked[showIndex], card = pileCards[cardIndex];
-  const photos = !browsing ? [] : onCards ? [card] : show.photos;
-  const scene: Scene = section === "experience" ? job?.scene ?? "mountains" : section === "projects" ? "galaxy" : interest.id === "concerts" ? `concerts/${show.id}` : interest.id === "cards" ? `cards/${card.id}` : interest.id;
+  const stacks = piles.map(p => stackFrom(cards.filter(c => c.pile === p)[tops[p]].id)), layout = pileLayout(stacks);
+  const show = ranked[showIndex];
+  const photos = !browsing || onCards ? [] : show.photos;
+  const scene: Scene = section === "experience" ? job?.scene ?? "mountains" : section === "projects" ? "galaxy" : interest.id === "concerts" ? `concerts/${show.id}` : interest.id === "cards" ? `cards/${stacks.map(s => s[0].id).join("/")}` : interest.id;
   const browser = onCards
-    ? { label: "Cards", index: cardIndex, setIndex: setCardIndex, items: pileCards.map(c => ({ id: c.id, title: c.name, label: c.name, detail: `${c.set}, $${c.value.toFixed(2)}` })) }
+    ? { label: `Cards from ${pile}`, index: tops[pile], setIndex: (v: SetStateAction<number>) => setTops(t => ({ ...t, [pile]: typeof v === "function" ? v(t[pile]) : v })), items: pileCards.map(c => ({ id: c.id, title: c.name, label: c.name, detail: `${c.set}, $${c.value.toFixed(2)}` })) }
     : { label: "Concerts", index: showIndex, setIndex: setShowIndex, items: ranked.map(s => ({ id: s.id, title: s.artist, detail: `${formatDate(s.date)}${s.tentative ? " (date to confirm)" : ""}, ${s.venue}, ${s.city}`, label: `${s.artist}, ${formatDate(s.date)}` })) };
   const shown = browser.items[browser.index];
 
@@ -65,7 +69,7 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
         const [left, top] = place(0, 2), [right, bottom] = place(1, 2);
         Object.assign(real.style, { left: `${left}px`, top: `${top}px`, width: `${right - left}px`, height: `${bottom - top}px` });
       }
-      const buttons = markers.querySelectorAll("button");
+      const buttons = markers.querySelectorAll<HTMLButtonElement>(":scope > button");
       buttons.forEach((button, i) => {
         const [x, y] = place(i, buttons.length);
         button.style.translate = `${x}px ${y}px`;
@@ -104,7 +108,7 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
     const onKey = (e: KeyboardEvent) => { if (e.key === "ArrowLeft") browse(-1); if (e.key === "ArrowRight") browse(1); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [browsing, onCards]);
+  }, [browsing, onCards, pile]);
 
   // Dragging moves the window; a click or tap goes to the next show.
   const pressedAt = useRef([0, 0]);
@@ -120,7 +124,7 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
 
   return (
     <div className={`section section-${job ? "job" : section}`}>
-      <canvas ref={canvasRef} role="img" aria-label={section === "experience" ? job?.picture ?? "Dotted mountains above the clouds at dawn" : section === "projects" ? "A dotted galaxy, turning slowly" : !photos.length ? interest.picture : onCards ? `${shown.title}, drawn in dots` : `My photos from ${show.artist} at ${show.venue}, drawn in dots`} />
+      <canvas ref={canvasRef} role="img" aria-label={section === "experience" ? job?.picture ?? "Dotted mountains above the clouds at dawn" : section === "projects" ? "A dotted galaxy, turning slowly" : onCards && browsing ? `My two piles of cards, childhood and recently, drawn in dots, with ${stacks[0][0].name} and ${stacks[1][0].name} on top` : !photos.length ? interest.picture : `My photos from ${show.artist} at ${show.venue}, drawn in dots`} />
       {/* Shortcuts for pointers; the list has the same entries for keyboards and screen readers. */}
       <div key={scene} ref={markersRef} className="section-markers" aria-hidden="true" style={{ visibility: "hidden" }}>
         {(scene === "mountains" || scene === "galaxy") && !leaving && entries.map(p => (
@@ -137,6 +141,32 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
             <div>{photos.map(p => <img key={p.src} src={p.src} alt="" draggable={false} style={{ flex: (100 * p.width) / p.height }} />)}</div>
           </div>
         )}
+        {/* The card piles the same way, with their names above. A click on the other pile picks it; on the chosen one, turns its top card. */}
+        {browsing && onCards && (
+          <div className="photo-window" onPointerMove={movePhotoWindow} onPointerDown={movePhotoWindow}
+            onClick={e => {
+              if (Math.hypot(e.clientX - pressedAt.current[0], e.clientY - pressedAt.current[1]) >= 8) return;
+              const clicked = (e.target as HTMLElement).closest<HTMLElement>("[data-pile]")?.dataset.pile as Pile | undefined;
+              if (clicked && clicked !== pile) setPile(clicked); else browse(1);
+            }}
+            style={{ "--x": `${(100 * (layout[0].cards[0].x + layout[0].cards[0].w / 2)) / layout.reduce((sum, slot) => sum + slot.width + PILE.gap, -PILE.gap)}%`, "--y": "54%" } as CSSProperties}>
+            <div style={{ gap: `${PILE.gap / 9}cqh` }}>
+              {layout.map((slot, i) => (
+                <div key={piles[i]} data-pile={piles[i]} className="card-pile" style={{ flex: slot.width }}>
+                  {stacks[i].map((c, k) => ({ c, at: slot.cards[k] })).reverse().map(({ c, at }) => (
+                    <img key={c.id} src={c.src} alt="" draggable={false} style={{ left: `${(100 * at.x) / slot.width}%`, top: `${at.y / 9}%`, height: `${at.h / 9}%` }} />
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div className="pile-labels" style={{ gap: `${PILE.gap / 9}cqh` }}>
+              {layout.map((slot, i) => (
+                <button key={piles[i]} type="button" tabIndex={-1} aria-pressed={piles[i] === pile} style={{ flex: slot.width }}
+                  onClick={e => { e.stopPropagation(); setPile(piles[i]); }}>{piles[i]}</button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
       {!leaving && (
         <div key={section} className="section-text" ref={textRef} tabIndex={-1}>
@@ -148,7 +178,7 @@ export default function DotSection({ artRef, route, leaving, onClosed, onOpen, o
               <div key={interest.id} className="section-story" aria-live="polite">
                 <p className="section-words">{interest.text}</p>
                 <p className="section-links">
-                  {onCards && piles.map(p => <button key={p} type="button" aria-pressed={p === pile} onClick={() => { setPile(p); setCardIndex(0); }}>{p}</button>)}
+                  {onCards && piles.map(p => <button key={p} type="button" aria-pressed={p === pile} onClick={() => setPile(p)}>{p}</button>)}
                   {interest.links}{interest.goto && <button type="button" onClick={() => onOpen(interest.goto!.route)}>{interest.goto.label}</button>}<button type="button" onClick={onBack}>back</button></p>
               </div>
             </>
